@@ -3,3 +3,7 @@
 *.tfstate.*
 *.tfvars
 .state/
+.pulumi/
+Pulumi.lab.yaml
+venv/
+__pycache__/

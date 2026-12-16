@@ -1,7 +1,7 @@
 Terraform v1.17.3
 ansible [core 2.22.1]
 
-$ ./up.sh gcp   # 02:34:54Z
+$ ./up.sh gcp   # 02:47:50Z
 
 Terraform used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:
@@ -17,7 +17,7 @@ Terraform will perform the following actions:
       + direction          = (known after apply)
       + enable_logging     = (known after apply)
       + id                 = (known after apply)
-      + name               = "clab-tf-ssh"
+      + name               = "clab-tf357-ssh"
       + network            = (known after apply)
       + priority           = 1000
       + project            = "my-project"
@@ -55,7 +55,7 @@ Terraform will perform the following actions:
         }
       + metadata_fingerprint = (known after apply)
       + min_cpu_platform     = (known after apply)
-      + name                 = "clab-tf"
+      + name                 = "clab-tf357"
       + project              = "my-project"
       + self_link            = (known after apply)
       + tags_fingerprint     = (known after apply)
@@ -132,7 +132,7 @@ Terraform will perform the following actions:
       + id                                        = (known after apply)
       + internal_ipv6_range                       = (known after apply)
       + mtu                                       = (known after apply)
-      + name                                      = "clab-tf"
+      + name                                      = "clab-tf357"
       + network_firewall_policy_enforcement_order = "AFTER_CLASSIC_FIREWALL"
       + network_id                                = (known after apply)
       + numeric_id                                = (known after apply)
@@ -154,7 +154,7 @@ Terraform will perform the following actions:
       + ip_cidr_range                    = "10.10.0.0/24"
       + ipv6_cidr_range                  = (known after apply)
       + ipv6_gce_endpoint                = (known after apply)
-      + name                             = "clab-tf"
+      + name                             = "clab-tf357"
       + network                          = (known after apply)
       + private_ip_google_access         = (known after apply)
       + private_ipv6_google_access       = (known after apply)
@@ -177,16 +177,16 @@ Changes to Outputs:
 google_compute_network.lab: Creating...
 google_compute_network.lab: Still creating... [00m10s elapsed]
 google_compute_network.lab: Still creating... [00m20s elapsed]
-google_compute_network.lab: Creation complete after 21s [id=projects/my-project/global/networks/clab-tf]
+google_compute_network.lab: Creation complete after 22s [id=projects/my-project/global/networks/clab-tf357]
 google_compute_subnetwork.lab: Creating...
 google_compute_firewall.ssh: Creating...
-google_compute_subnetwork.lab: Still creating... [00m10s elapsed]
 google_compute_firewall.ssh: Still creating... [00m10s elapsed]
-google_compute_subnetwork.lab: Creation complete after 12s [id=projects/my-project/regions/us-central1/subnetworks/clab-tf]
+google_compute_subnetwork.lab: Still creating... [00m10s elapsed]
+google_compute_firewall.ssh: Creation complete after 12s [id=projects/my-project/global/firewalls/clab-tf357-ssh]
+google_compute_subnetwork.lab: Creation complete after 12s [id=projects/my-project/regions/us-central1/subnetworks/clab-tf357]
 google_compute_instance.lab: Creating...
-google_compute_firewall.ssh: Creation complete after 12s [id=projects/my-project/global/firewalls/clab-tf-ssh]
 google_compute_instance.lab: Still creating... [00m10s elapsed]
-google_compute_instance.lab: Creation complete after 17s [id=projects/my-project/zones/us-central1-a/instances/clab-tf]
+google_compute_instance.lab: Creation complete after 17s [id=projects/my-project/zones/us-central1-a/instances/clab-tf357]
 
 Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
 
@@ -238,7 +238,6 @@ FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (56 retries le
 FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (55 retries left).
 FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (54 retries left).
 FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (53 retries left).
-FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (52 retries left).
 ok: [gcp]
 
 TASK [Check that the node's VM runs on KVM] ************************************
@@ -253,7 +252,7 @@ ok: [gcp] => {
         "containerlab 0.83.0",
         "/dev/kvm present, clab-vm-kind-r1 healthy on KVM",
         "3 packets transmitted, 3 packets received, 0% packet loss",
-        "round-trip min/avg/max = 0.368/0.504/0.764 ms"
+        "round-trip min/avg/max = 0.573/0.737/0.911 ms"
     ]
 }
 
@@ -264,11 +263,11 @@ gcp                        : ok=13   changed=3    unreachable=0    failed=0    s
 Ready:     ssh -o UserKnownHostsFile=.state/gcp.known_hosts clab@203.0.113.10
 Take down: ./down.sh gcp
 
-$ ./up.sh gcp   # 02:38:40Z
-google_compute_network.lab: Refreshing state... [id=projects/my-project/global/networks/clab-tf]
-google_compute_subnetwork.lab: Refreshing state... [id=projects/my-project/regions/us-central1/subnetworks/clab-tf]
-google_compute_firewall.ssh: Refreshing state... [id=projects/my-project/global/firewalls/clab-tf-ssh]
-google_compute_instance.lab: Refreshing state... [id=projects/my-project/zones/us-central1-a/instances/clab-tf]
+$ ./up.sh gcp   # 02:51:56Z
+google_compute_network.lab: Refreshing state... [id=projects/my-project/global/networks/clab-tf357]
+google_compute_subnetwork.lab: Refreshing state... [id=projects/my-project/regions/us-central1/subnetworks/clab-tf357]
+google_compute_firewall.ssh: Refreshing state... [id=projects/my-project/global/firewalls/clab-tf357-ssh]
+google_compute_instance.lab: Refreshing state... [id=projects/my-project/zones/us-central1-a/instances/clab-tf357]
 
 No changes. Your infrastructure matches the configuration.
 
@@ -332,7 +331,7 @@ ok: [gcp] => {
         "containerlab 0.83.0",
         "/dev/kvm present, clab-vm-kind-r1 healthy on KVM",
         "3 packets transmitted, 3 packets received, 0% packet loss",
-        "round-trip min/avg/max = 0.272/0.363/0.409 ms"
+        "round-trip min/avg/max = 0.402/0.414/0.430 ms"
     ]
 }
 
@@ -343,11 +342,11 @@ gcp                        : ok=12   changed=0    unreachable=0    failed=0    s
 Ready:     ssh -o UserKnownHostsFile=.state/gcp.known_hosts clab@203.0.113.10
 Take down: ./down.sh gcp
 
-$ ./down.sh gcp   # 02:39:08Z
-google_compute_network.lab: Refreshing state... [id=projects/my-project/global/networks/clab-tf]
-google_compute_subnetwork.lab: Refreshing state... [id=projects/my-project/regions/us-central1/subnetworks/clab-tf]
-google_compute_firewall.ssh: Refreshing state... [id=projects/my-project/global/firewalls/clab-tf-ssh]
-google_compute_instance.lab: Refreshing state... [id=projects/my-project/zones/us-central1-a/instances/clab-tf]
+$ ./down.sh gcp   # 02:52:25Z
+google_compute_network.lab: Refreshing state... [id=projects/my-project/global/networks/clab-tf357]
+google_compute_firewall.ssh: Refreshing state... [id=projects/my-project/global/firewalls/clab-tf357-ssh]
+google_compute_subnetwork.lab: Refreshing state... [id=projects/my-project/regions/us-central1/subnetworks/clab-tf357]
+google_compute_instance.lab: Refreshing state... [id=projects/my-project/zones/us-central1-a/instances/clab-tf357]
 
 Terraform used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:
@@ -357,17 +356,17 @@ Terraform will perform the following actions:
 
   # google_compute_firewall.ssh will be destroyed
   - resource "google_compute_firewall" "ssh" {
-      - creation_timestamp      = "2026-12-15T18:35:19.816-08:00" -> null
+      - creation_timestamp      = "2026-12-15T18:48:32.437-08:00" -> null
       - deletion_policy         = "DELETE" -> null
       - destination_ranges      = [] -> null
       - direction               = "INGRESS" -> null
       - disabled                = false -> null
-      - id                      = "projects/my-project/global/firewalls/clab-tf-ssh" -> null
-      - name                    = "clab-tf-ssh" -> null
-      - network                 = "https://www.googleapis.com/compute/v1/projects/my-project/global/networks/clab-tf" -> null
+      - id                      = "projects/my-project/global/firewalls/clab-tf357-ssh" -> null
+      - name                    = "clab-tf357-ssh" -> null
+      - network                 = "https://www.googleapis.com/compute/v1/projects/my-project/global/networks/clab-tf357" -> null
       - priority                = 1000 -> null
       - project                 = "my-project" -> null
-      - self_link               = "https://www.googleapis.com/compute/v1/projects/my-project/global/firewalls/clab-tf-ssh" -> null
+      - self_link               = "https://www.googleapis.com/compute/v1/projects/my-project/global/firewalls/clab-tf357-ssh" -> null
       - source_ranges           = [
           - "203.0.113.7/32",
         ] -> null
@@ -389,7 +388,7 @@ Terraform will perform the following actions:
   - resource "google_compute_instance" "lab" {
       - can_ip_forward             = false -> null
       - cpu_platform               = "Intel Cascade Lake" -> null
-      - creation_timestamp         = "2026-12-15T18:35:32.183-08:00" -> null
+      - creation_timestamp         = "2026-12-15T18:48:44.936-08:00" -> null
       - current_status             = "RUNNING" -> null
       - deletion_policy            = "DELETE" -> null
       - deletion_protection        = false -> null
@@ -397,8 +396,8 @@ Terraform will perform the following actions:
           - "goog-terraform-provisioned" = "true"
         } -> null
       - enable_display             = false -> null
-      - id                         = "projects/my-project/zones/us-central1-a/instances/clab-tf" -> null
-      - instance_id                = "3093531506015749659" -> null
+      - id                         = "projects/my-project/zones/us-central1-a/instances/clab-tf357" -> null
+      - instance_id                = "7097143222975873763" -> null
       - label_fingerprint          = "vezUS-42LLM=" -> null
       - labels                     = {} -> null
       - machine_type               = "n2-standard-4" -> null
@@ -406,11 +405,11 @@ Terraform will perform the following actions:
           - "enable-oslogin" = "FALSE"
           - "ssh-keys"       = "clab:ssh-ed25519 AAAA..."
         } -> null
-      - metadata_fingerprint       = "aQfbSf6Xiks=" -> null
-      - name                       = "clab-tf" -> null
+      - metadata_fingerprint       = "1S0tB1XACj8=" -> null
+      - name                       = "clab-tf357" -> null
       - project                    = "my-project" -> null
       - resource_policies          = [] -> null
-      - self_link                  = "https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/instances/clab-tf" -> null
+      - self_link                  = "https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/instances/clab-tf357" -> null
       - tags                       = [] -> null
       - tags_fingerprint           = "42WmSpB8rSM=" -> null
       - terraform_labels           = {
@@ -445,7 +444,7 @@ Terraform will perform the following actions:
               - "GVNIC",
             ] -> null
           - mode                            = "READ_WRITE" -> null
-          - source                          = "https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/disks/clab-tf" -> null
+          - source                          = "https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/disks/clab-tf357" -> null
             # (6 unchanged attributes hidden)
 
           - initialize_params {
@@ -467,11 +466,11 @@ Terraform will perform the following actions:
       - network_interface {
           - internal_ipv6_prefix_length = 0 -> null
           - name                        = "nic0" -> null
-          - network                     = "https://www.googleapis.com/compute/v1/projects/my-project/global/networks/clab-tf" -> null
+          - network                     = "https://www.googleapis.com/compute/v1/projects/my-project/global/networks/clab-tf357" -> null
           - network_ip                  = "10.10.0.2" -> null
           - queue_count                 = 0 -> null
           - stack_type                  = "IPV4_ONLY" -> null
-          - subnetwork                  = "https://www.googleapis.com/compute/v1/projects/my-project/regions/us-central1/subnetworks/clab-tf" -> null
+          - subnetwork                  = "https://www.googleapis.com/compute/v1/projects/my-project/regions/us-central1/subnetworks/clab-tf357" -> null
           - subnetwork_project          = "my-project" -> null
           - vlan                        = 0 -> null
             # (6 unchanged attributes hidden)
@@ -510,36 +509,36 @@ Terraform will perform the following actions:
       - delete_default_routes_on_create           = false -> null
       - deletion_policy                           = "DELETE" -> null
       - enable_ula_internal_ipv6                  = false -> null
-      - id                                        = "projects/my-project/global/networks/clab-tf" -> null
+      - id                                        = "projects/my-project/global/networks/clab-tf357" -> null
       - mtu                                       = 0 -> null
-      - name                                      = "clab-tf" -> null
+      - name                                      = "clab-tf357" -> null
       - network_firewall_policy_enforcement_order = "AFTER_CLASSIC_FIREWALL" -> null
-      - network_id                                = "1361048128098944573" -> null
-      - numeric_id                                = "1361048128098944573" -> null
+      - network_id                                = "9110633151290164485" -> null
+      - numeric_id                                = "9110633151290164485" -> null
       - project                                   = "my-project" -> null
       - routing_mode                              = "REGIONAL" -> null
-      - self_link                                 = "https://www.googleapis.com/compute/v1/projects/my-project/global/networks/clab-tf" -> null
+      - self_link                                 = "https://www.googleapis.com/compute/v1/projects/my-project/global/networks/clab-tf357" -> null
         # (5 unchanged attributes hidden)
     }
 
   # google_compute_subnetwork.lab will be destroyed
   - resource "google_compute_subnetwork" "lab" {
       - allow_subnet_cidr_routes_overlap = false -> null
-      - creation_timestamp               = "2026-12-15T18:35:20.001-08:00" -> null
+      - creation_timestamp               = "2026-12-15T18:48:32.722-08:00" -> null
       - deletion_policy                  = "DELETE" -> null
       - gateway_address                  = "10.10.0.1" -> null
-      - id                               = "projects/my-project/regions/us-central1/subnetworks/clab-tf" -> null
+      - id                               = "projects/my-project/regions/us-central1/subnetworks/clab-tf357" -> null
       - ip_cidr_range                    = "10.10.0.0/24" -> null
-      - name                             = "clab-tf" -> null
-      - network                          = "https://www.googleapis.com/compute/v1/projects/my-project/global/networks/clab-tf" -> null
+      - name                             = "clab-tf357" -> null
+      - network                          = "https://www.googleapis.com/compute/v1/projects/my-project/global/networks/clab-tf357" -> null
       - private_ip_google_access         = false -> null
       - private_ipv6_google_access       = "DISABLE_GOOGLE_ACCESS" -> null
       - project                          = "my-project" -> null
       - purpose                          = "PRIVATE" -> null
       - region                           = "us-central1" -> null
-      - self_link                        = "https://www.googleapis.com/compute/v1/projects/my-project/regions/us-central1/subnetworks/clab-tf" -> null
+      - self_link                        = "https://www.googleapis.com/compute/v1/projects/my-project/regions/us-central1/subnetworks/clab-tf357" -> null
       - stack_type                       = "IPV4_ONLY" -> null
-      - subnetwork_id                    = 176678353259742728 -> null
+      - subnetwork_id                    = 6553646877245194991 -> null
         # (11 unchanged attributes hidden)
     }
 
@@ -548,26 +547,26 @@ Plan: 0 to add, 0 to change, 4 to destroy.
 Changes to Outputs:
   - ip   = "203.0.113.10" -> null
   - user = "clab" -> null
-google_compute_firewall.ssh: Destroying... [id=projects/my-project/global/firewalls/clab-tf-ssh]
-google_compute_instance.lab: Destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf]
-google_compute_firewall.ssh: Still destroying... [id=projects/my-project/global/firewalls/clab-tf-ssh, 00m10s elapsed]
-google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf, 00m10s elapsed]
+google_compute_firewall.ssh: Destroying... [id=projects/my-project/global/firewalls/clab-tf357-ssh]
+google_compute_instance.lab: Destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf357]
+google_compute_firewall.ssh: Still destroying... [id=projects/my-project/global/firewalls/clab-tf357-ssh, 00m10s elapsed]
+google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf357, 00m10s elapsed]
 google_compute_firewall.ssh: Destruction complete after 11s
-google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf, 00m20s elapsed]
-google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf, 00m30s elapsed]
-google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf, 00m40s elapsed]
-google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf, 00m50s elapsed]
-google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf, 01m00s elapsed]
+google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf357, 00m20s elapsed]
+google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf357, 00m30s elapsed]
+google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf357, 00m40s elapsed]
+google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf357, 00m50s elapsed]
+google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf357, 01m00s elapsed]
 google_compute_instance.lab: Destruction complete after 1m2s
-google_compute_subnetwork.lab: Destroying... [id=projects/my-project/regions/us-central1/subnetworks/clab-tf]
-google_compute_subnetwork.lab: Still destroying... [id=projects/my-project/regions/us-central1/subnetworks/clab-tf, 00m10s elapsed]
+google_compute_subnetwork.lab: Destroying... [id=projects/my-project/regions/us-central1/subnetworks/clab-tf357]
+google_compute_subnetwork.lab: Still destroying... [id=projects/my-project/regions/us-central1/subnetworks/clab-tf357, 00m10s elapsed]
 google_compute_subnetwork.lab: Destruction complete after 11s
-google_compute_network.lab: Destroying... [id=projects/my-project/global/networks/clab-tf]
-google_compute_network.lab: Still destroying... [id=projects/my-project/global/networks/clab-tf, 00m10s elapsed]
-google_compute_network.lab: Still destroying... [id=projects/my-project/global/networks/clab-tf, 00m20s elapsed]
-google_compute_network.lab: Still destroying... [id=projects/my-project/global/networks/clab-tf, 00m30s elapsed]
+google_compute_network.lab: Destroying... [id=projects/my-project/global/networks/clab-tf357]
+google_compute_network.lab: Still destroying... [id=projects/my-project/global/networks/clab-tf357, 00m10s elapsed]
+google_compute_network.lab: Still destroying... [id=projects/my-project/global/networks/clab-tf357, 00m20s elapsed]
+google_compute_network.lab: Still destroying... [id=projects/my-project/global/networks/clab-tf357, 00m30s elapsed]
 google_compute_network.lab: Destruction complete after 32s
 
 Destroy complete! Resources: 4 destroyed.
 
-# 02:40:57Z
+# 02:54:15Z

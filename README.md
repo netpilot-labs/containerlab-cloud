@@ -1,16 +1,19 @@
-# Deploy containerlab on Google Cloud with Terraform and Ansible
+# Deploy containerlab on Google Cloud with Terraform or Pulumi, and Ansible
 
 One command creates a cloud VM that can run [containerlab](https://containerlab.dev) labs, including the kinds that need KVM (VM-based kinds, such as those built with [vrnetlab](https://containerlab.dev/manual/vrnetlab/)). One command deletes it again.
 
-Terraform creates the VM with nested virtualization on. Ansible checks `/dev/kvm`, installs Docker and containerlab, deploys a small lab with one VM-based router and verifies it.
+Terraform or Pulumi creates the VM with nested virtualization on. Ansible checks `/dev/kvm`, installs Docker and containerlab, deploys a small lab with one VM-based router and verifies it.
 
-| Cloud | Up | Down | Last verified | Output |
-|---|---|---|---|---|
-| Google Cloud | `./up.sh gcp` | `./down.sh gcp` | 2026-12-16, containerlab 0.83.0 | [Terraform](runs/2026-12-16-gcp-terraform.txt), [OpenTofu](runs/2026-12-16-gcp-tofu.txt), [Terraform on C4](runs/2026-12-16-gcp-terraform-c4-standard-4.txt) |
+| Cloud | Tool | Up | Down | Last verified | Output |
+|---|---|---|---|---|---|
+| Google Cloud | Terraform or OpenTofu | `./up.sh gcp` | `./down.sh gcp` | 2026-12-16, containerlab 0.83.0 | [Terraform](runs/2026-12-16-gcp-terraform.txt), [OpenTofu](runs/2026-12-16-gcp-tofu.txt), [Terraform on C4](runs/2026-12-16-gcp-terraform-c4-standard-4.txt) |
+| Google Cloud | Pulumi | `./up.sh gcp pulumi` | `./down.sh gcp pulumi` | 2026-12-16, containerlab 0.83.0 | [Pulumi](runs/2026-12-16-gcp-pulumi.txt), [Pulumi on C4](runs/2026-12-16-gcp-pulumi-c4-standard-4.txt) |
 
 ## Before you start
 
-- [Terraform](https://developer.hashicorp.com/terraform/install) 1.6 or later, or [OpenTofu](https://opentofu.org/docs/intro/install/)
+- one of these to create the VM:
+  - [Terraform](https://developer.hashicorp.com/terraform/install) 1.6 or later, or [OpenTofu](https://opentofu.org/docs/intro/install/)
+  - [Pulumi](https://www.pulumi.com/docs/iac/download-install/) with Python 3.10 or later. State is kept in `pulumi/gcp/`, so you need no Pulumi account
 - [Ansible](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html) (`ansible-core` is enough), on Linux, macOS or WSL
 - an SSH key pair
 - a Google Cloud project with billing and the Compute Engine API enabled, and the [`gcloud` CLI](https://cloud.google.com/sdk/docs/install) signed in: `gcloud auth application-default login`
@@ -22,16 +25,25 @@ The VM is billed while it exists, and its disk also while the VM is stopped.
 ```bash
 git clone https://github.com/netpilot-labs/containerlab-cloud
 cd containerlab-cloud
-cp terraform/gcp/terraform.tfvars.example terraform/gcp/terraform.tfvars
 ```
 
-Set two values in `terraform.tfvars`: your project ID, and the address you connect from (`curl -4 ifconfig.me`, followed by `/32`). Then:
+Copy the settings file of your tool:
 
 ```bash
-./up.sh gcp
+# Terraform or OpenTofu
+cp terraform/gcp/terraform.tfvars.example terraform/gcp/terraform.tfvars
+# Pulumi
+cp pulumi/gcp/Pulumi.lab.yaml.example pulumi/gcp/Pulumi.lab.yaml
 ```
 
-It took about four minutes in our runs. The last lines print the `ssh` command for the VM. Run `./up.sh gcp` again at any time: it changes only what is missing.
+Set two values in it: your project ID, and the address you connect from (`curl -4 ifconfig.me`, followed by `/32`). Then:
+
+```bash
+./up.sh gcp          # Terraform or OpenTofu
+./up.sh gcp pulumi   # Pulumi
+```
+
+It took about four minutes in our runs. The last lines print the `ssh` command for the VM. Run the same command again at any time: it changes only what is missing.
 
 | Setting | Default |
 |---|---|
@@ -59,7 +71,8 @@ containerlab deploy -t my-lab.clab.yml
 ## Down
 
 ```bash
-./down.sh gcp
+./down.sh gcp          # Terraform or OpenTofu
+./down.sh gcp pulumi   # Pulumi
 ```
 
 This deletes the VM, its disk with everything on it, the firewall rule and the network. It took about two minutes in our runs.

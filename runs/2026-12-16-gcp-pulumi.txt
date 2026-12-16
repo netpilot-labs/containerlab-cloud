@@ -1,0 +1,232 @@
+v3.280.0
+ansible [core 2.22.1]
+
+$ ./up.sh gcp pulumi   # 02:47:50Z
+Downloading provider gcp
+Unpacking provider gcp
+Created stack 'lab'
+Updating (lab):
+
+@ updating.....
+ +  pulumi:pulumi:Stack clab-gcp-lab creating (0s) 
+@ updating.....
+ +  pulumi:providers:gcp google creating (0s) 
+ +  pulumi:providers:gcp google created (0.02s) 
+ +  gcp:compute:Network lab creating (0s) 
+@ updating.........................
+ +  gcp:compute:Network lab created (21s) 
+ +  gcp:compute:Subnetwork lab creating (0s) 
+ +  gcp:compute:Firewall ssh creating (0s) 
+@ updating..............
+ +  gcp:compute:Firewall ssh created (11s) 
+ +  gcp:compute:Subnetwork lab created (11s) 
+ +  gcp:compute:Instance lab creating (0s) 
+@ updating.............................
+ +  gcp:compute:Instance lab created (25s) 
+@ updating.....
+ +  pulumi:pulumi:Stack clab-gcp-lab created (60s) 
+Outputs:
+    ip  : "203.0.113.10"
+    user: "clab"
+
+Resources:
+    + 6 created
+
+Duration: 1m5s
+
+
+PLAY [Containerlab host] *******************************************************
+
+TASK [Wait for SSH] ************************************************************
+[WARNING]: Host 'gcp' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.22/reference_appendices/interpreter_discovery.html for more information.
+ok: [gcp]
+
+TASK [Wait for the first boot to finish] ***************************************
+ok: [gcp]
+
+TASK [Look for /dev/kvm] *******************************************************
+ok: [gcp]
+
+TASK [Stop here when the host has no KVM] **************************************
+ok: [gcp] => {
+    "changed": false,
+    "msg": "/dev/kvm is present"
+}
+
+TASK [Install Docker and containerlab] *****************************************
+changed: [gcp]
+
+TASK [Log in again for the new groups] *****************************************
+
+TASK [Read the containerlab version] *******************************************
+ok: [gcp]
+
+TASK [Copy the sample lab] *****************************************************
+changed: [gcp]
+
+TASK [Look for a running lab] **************************************************
+ok: [gcp]
+
+TASK [Deploy the lab] **********************************************************
+changed: [gcp]
+
+TASK [Wait until the VM-based node is healthy] *********************************
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (59 retries left).
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (58 retries left).
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (57 retries left).
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (56 retries left).
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (55 retries left).
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (54 retries left).
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (53 retries left).
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (52 retries left).
+ok: [gcp]
+
+TASK [Check that the node's VM runs on KVM] ************************************
+ok: [gcp]
+
+TASK [Ping the router from the Linux node] *************************************
+ok: [gcp]
+
+TASK [Show the result] *********************************************************
+ok: [gcp] => {
+    "msg": [
+        "containerlab 0.83.0",
+        "/dev/kvm present, clab-vm-kind-r1 healthy on KVM",
+        "3 packets transmitted, 3 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.314/0.413/0.571 ms"
+    ]
+}
+
+PLAY RECAP *********************************************************************
+gcp                        : ok=13   changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+Ready:     ssh -o UserKnownHostsFile=.state/gcp-pulumi.known_hosts clab@203.0.113.10
+Take down: ./down.sh gcp pulumi
+
+$ ./up.sh gcp pulumi   # 02:53:40Z
+Updating (lab):
+
+ ~  pulumi:pulumi:Stack clab-gcp-lab refreshing (0s) 
+ ~  pulumi:pulumi:Stack clab-gcp-lab refreshing (0s) 
+ ~  gcp:compute:Subnetwork lab refreshing (0s) 
+ ~  gcp:compute:Firewall ssh refreshing (0s) 
+ ~  pulumi:providers:gcp google refreshing (0s) 
+ ~  pulumi:providers:gcp google refresh (0.00s) 
+ ~  gcp:compute:Network lab refreshing (0s) 
+ ~  gcp:compute:Instance lab refreshing (0s) 
+@ updating....
+ ~  gcp:compute:Network lab refresh (0.39s) 
+ ~  gcp:compute:Subnetwork lab refresh (0.41s) 
+ ~  gcp:compute:Firewall ssh refresh (0.42s) 
+ ~  gcp:compute:Instance lab refresh (0.61s) 
+@ updating.....
+    pulumi:pulumi:Stack clab-gcp-lab running 
+@ updating....
+    pulumi:providers:gcp google  
+@ updating....
+    gcp:compute:Network lab  
+    gcp:compute:Firewall ssh  
+    gcp:compute:Subnetwork lab  
+    gcp:compute:Instance lab  
+@ updating.....
+    pulumi:pulumi:Stack clab-gcp-lab  
+Outputs:
+    ip  : "203.0.113.10"
+    user: "clab"
+
+Resources:
+    6 unchanged
+
+Duration: 7s
+
+
+PLAY [Containerlab host] *******************************************************
+
+TASK [Wait for SSH] ************************************************************
+[WARNING]: Host 'gcp' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.22/reference_appendices/interpreter_discovery.html for more information.
+ok: [gcp]
+
+TASK [Wait for the first boot to finish] ***************************************
+ok: [gcp]
+
+TASK [Look for /dev/kvm] *******************************************************
+ok: [gcp]
+
+TASK [Stop here when the host has no KVM] **************************************
+ok: [gcp] => {
+    "changed": false,
+    "msg": "/dev/kvm is present"
+}
+
+TASK [Install Docker and containerlab] *****************************************
+ok: [gcp]
+
+TASK [Log in again for the new groups] *****************************************
+
+TASK [Read the containerlab version] *******************************************
+ok: [gcp]
+
+TASK [Copy the sample lab] *****************************************************
+ok: [gcp]
+
+TASK [Look for a running lab] **************************************************
+ok: [gcp]
+
+TASK [Deploy the lab] **********************************************************
+skipping: [gcp]
+
+TASK [Wait until the VM-based node is healthy] *********************************
+ok: [gcp]
+
+TASK [Check that the node's VM runs on KVM] ************************************
+ok: [gcp]
+
+TASK [Ping the router from the Linux node] *************************************
+ok: [gcp]
+
+TASK [Show the result] *********************************************************
+ok: [gcp] => {
+    "msg": [
+        "containerlab 0.83.0",
+        "/dev/kvm present, clab-vm-kind-r1 healthy on KVM",
+        "3 packets transmitted, 3 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.389/0.430/0.484 ms"
+    ]
+}
+
+PLAY RECAP *********************************************************************
+gcp                        : ok=12   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+
+Ready:     ssh -o UserKnownHostsFile=.state/gcp-pulumi.known_hosts clab@203.0.113.10
+Take down: ./down.sh gcp pulumi
+
+$ ./down.sh gcp pulumi   # 02:54:19Z
+Destroying (lab):
+
+ -  gcp:compute:Instance lab deleting (0s) 
+@ destroying..................................................................
+ -  gcp:compute:Instance lab deleted (62s) 
+ -  gcp:compute:Firewall ssh deleting (0s) 
+ -  gcp:compute:Subnetwork lab deleting (0s) 
+@ destroying..............
+ -  gcp:compute:Subnetwork lab deleted (11s) 
+ -  gcp:compute:Firewall ssh deleted (11s) 
+ -  gcp:compute:Network lab deleting (0s) 
+@ destroying...................................
+ -  gcp:compute:Network lab deleted (31s) 
+ -  pulumi:providers:gcp google deleting (0s) 
+ -  pulumi:providers:gcp google deleted (0.03s) 
+ -  pulumi:pulumi:Stack clab-gcp-lab deleting (0s) 
+ -  pulumi:pulumi:Stack clab-gcp-lab deleted (0.00s) 
+    pulumi:pulumi:Stack clab-gcp-lab  
+Resources:
+    - 6 deleted
+
+Duration: 1m46s
+
+The resources in the stack have been deleted, but the history and configuration associated with the stack are still maintained. 
+If you want to remove the stack completely, run `pulumi stack rm lab`.
+
+# 02:56:10Z

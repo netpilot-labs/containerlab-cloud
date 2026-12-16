@@ -1,0 +1,10 @@
+name: clab-gcp
+description: One VM on Google Cloud that can run containerlab's VM-based kinds
+runtime:
+  name: python
+  options:
+    toolchain: pip
+    virtualenv: venv
+# State stays in this folder, so no Pulumi account is needed.
+backend:
+  url: file://.
