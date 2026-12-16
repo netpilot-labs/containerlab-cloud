@@ -31,12 +31,34 @@ Two nodes of the same kind, linked to each other, on the same size of host. One 
 | FortiGate | 1.2 | 2.3 | 0.04 | 0.06 | 65 | 65 |
 | Aruba AOS-CX | 2.0 | 3.9 | 0.4 | 0.9 | 65 | 66 |
 | Dell OS10 | 3.4 | 6.8 | 0.3 | 0.6 | 156 | 151 |
-| vJunos-router | 5.1 | not healthy in 60 min | 3.3 | | 798 | |
-| vJunos-switch | 5.1 | not healthy in 60 min | 3.3 | | 979 | |
+| [vJunos-router](../runs/2026-12-16-sizing-vjunos-router-two-nodes.txt), launcher changed | 5.1 | 10.1 | 3.3 | 7.2 | 798 | 1116 |
+| [vJunos-switch](../runs/2026-12-16-sizing-vjunos-switch-two-nodes.txt), launcher changed | 5.1 | 10.2 | 3.3 | 7.5 | 979 | 1419 |
 | Palo Alto PAN-OS | 6.1 | 12.2 | 1.5 | 3.1 | 482 | 515 |
 | Nexus 9000v (lite image) | 9.8 | 19.3 | 0.3 | 0.6 | 276 | 303 |
 
-Two vJunos nodes did not become healthy within 60 minutes on this 8 vCPU host, with the router or with the switch. The output shows each launcher starting its VM again 60 minutes after the first start. We do not know the cause yet: do not read it as proof that the host is too small. A run of the pair on 16 vCPU is not in these results.
+Two idle vJunos nodes use nearly all of an 8 vCPU host.
+
+### vJunos can restart forever
+
+We measured the two-node vJunos rows with one change to the vrnetlab launcher. With the image as vrnetlab builds it, neither pair became healthy in 60 minutes on this host.
+
+Junos 26.2 sends most of its boot output to a file, so the console goes silent. The launcher restarts the VM after 300 checks with no console output, which is about 10 minutes. It does not reset that count when it restarts, so from then on it stops every new boot after about 5 seconds.
+
+| Run | Console silent for | Result |
+|---|---|---|
+| vJunos-router, 1 node, 16 vCPU | 400 s | healthy after 753 s |
+| vJunos-switch, 1 node, 16 vCPU | 602 s, then the launcher gave up | restarted every 5 s until we stopped it |
+| vJunos-router, 2 nodes, 8 vCPU, limit raised | 589 s on both | healthy after 1116 s |
+| vJunos-switch, 2 nodes, 8 vCPU, limit raised | 883 s and 908 s | healthy after 1419 s |
+
+A bigger host does not prevent it. On `n2-standard-16`, one router failed in one run and became healthy in the next, and one switch failed in both of its runs. Both pairs failed there too. We kept the launcher log of one failed run, the switch in the table. The other failed runs on that host show the same pattern: 409 to 437 VM starts per node in 50 minutes. Output: [router](../runs/2026-12-16-sizing-vjunos-router-n2-standard-16.txt), [switch](../runs/2026-12-16-sizing-vjunos-switch-n2-standard-16.txt).
+
+To raise the limit to about an hour, build this on top of your image and use the new tag in your topology:
+
+```dockerfile
+FROM vrnetlab/juniper_vjunos-router:26.2R1.7
+RUN sed -i "s/self.spins > 300:/self.spins > 1800:/" /launch.py
+```
 
 ## How each figure is read
 
@@ -51,7 +73,7 @@ Two vJunos nodes did not become healthy within 60 minutes on this 8 vCPU host, w
 
 ## The host
 
-Google Compute Engine `n2-standard-8` (8 vCPU, 32 GB) in `us-central1-a`, 100 GB `pd-balanced` disk, Ubuntu 24.04, kernel 7.0.0-1021-gcp, Docker 27.5.1 with overlay2, containerlab 0.83.0. A fresh VM for each kind. Kernel page merging (KSM) was off.
+Google Compute Engine `n2-standard-8` (8 vCPU, 32 GB) in `us-central1-a` unless a row says otherwise, 100 GB `pd-balanced` disk, Ubuntu 24.04, kernel 7.0.0-1021-gcp, Docker 27.5.1 with overlay2, containerlab 0.83.0. A fresh VM for each kind. Kernel page merging (KSM) was off.
 
 Images were built with [vrnetlab](https://github.com/srl-labs/vrnetlab) at commit `0bcfaad6`, except `mikrotik/chr:7.24.5`, which is public. This repository holds no vendor images: get yours from the vendor.
 

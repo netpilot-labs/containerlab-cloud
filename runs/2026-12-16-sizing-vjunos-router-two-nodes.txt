@@ -1,0 +1,76 @@
+Two vJunos-router nodes on n2-standard-8, launcher silence limit raised from 300 to 1800 checks.
+The image is vrnetlab/juniper_vjunos-router:26.2R1.7 with one change, built with:
+  FROM vrnetlab/juniper_vjunos-router:26.2R1.7
+  RUN sed -i "s/self.spins > 300:/self.spins > 1800:/" /launch.py
+
+# 2026-12-16T08:28:19Z /opt/measure.py --kind juniper_vjunosrouter --image vrnetlab/juniper_vjunos-router:26.2R1.7-wait --timeout 60 --nodes 2 --login admin:admin@123
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: juniper_vjunosrouter
+      image: vrnetlab/juniper_vjunos-router:26.2R1.7-wait
+    n2:
+      kind: juniper_vjunosrouter
+      image: vrnetlab/juniper_vjunos-router:26.2R1.7-wait
+  links:
+    - endpoints: ["n1:eth1", "n2:eth1"]
+host: 8 vCPU, 32088 MiB, up 147 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 1025 s
+clab-sizing-n2 healthy after 1116 s
+minute  memory MiB  CPU vCPU
+     1        5056      3.47
+     2        5130      4.89
+     3        5179      4.74
+     4        5327      5.21
+     5        5502      5.44
+     6        5667      5.43
+     7        5907      5.62
+     8        6077      5.38
+     9        6270      5.41
+    10        6453      5.48
+    11        6682      5.61
+    12        6911      5.61
+    13        7082      5.54
+    14        7092      4.60
+    15        7136      4.77
+    16        7196      4.76
+    17        7258      4.90
+    18        7283      4.91
+    19        7301      4.85
+    20        7404      5.22
+    21        8849      5.66
+    22        8923      6.67
+    23        9001      6.47
+    24       10382      6.63
+    25       10383      7.17
+    26       10389      7.18
+    27       10385      7.16
+    28       10404      7.16
+    29       10375      7.17
+    30       10380      7.17
+    31       10388      7.17
+    32       10382      7.15
+    33       10386      7.13
+NAMES            STATUS                    SIZE
+clab-sizing-n1   Up 33 minutes (healthy)   353MB (virtual 4.89GB)
+clab-sizing-n2   Up 33 minutes (healthy)   354MB (virtual 4.89GB)
+the node reports:
+  Junos: 26.2R1.7
+  JUNOS Routing 32-bit Compatible Version [20260619.173755_builder_junos_262_r1]
+RESULT {"kind": "juniper_vjunosrouter", "image": "vrnetlab/juniper_vjunos-router:26.2R1.7-wait", "nodes": 2, "env": [], "assigned": ["-m 5120 -smp 4,sockets=1,cores=4,threads=1"], "vm_starts": [1, 1], "healthy_s": 1116, "mem_boot_peak_mib": 7291, "mem_idle_mib": 10389, "qemu_rss_mib": [5117, 5117], "cpu_boot_peak_vcpu": 5.66, "cpu_boot_avg_vcpu": 5.1, "cpu_idle_vcpu": 7.16, "cpu_before_vcpu": 0.08, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 642}
+
+--- n1, launcher log, shortened
+2026-12-16 08:28:57 launcher starts the VM
+2026-12-16 08:32:15 OUTPUT: @ 1797409934 [2026-12-16 08:32:14 UTC] NOTE: output to /boot/console.log
+   ... no console output for 589 s ...
+2026-12-16 08:45:40 VM started
+2026-12-16 08:45:40 Startup complete in: 0:16:43.189545
+--- n2, launcher log, shortened
+2026-12-16 08:28:57 launcher starts the VM
+2026-12-16 08:32:13 OUTPUT: @ 1797409932 [2026-12-16 08:32:12 UTC] NOTE: output to /boot/console.log
+   ... no console output for 589 s ...
+2026-12-16 08:47:00 VM started
+2026-12-16 08:47:00 Startup complete in: 0:18:02.853941

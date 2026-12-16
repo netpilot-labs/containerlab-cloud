@@ -1,0 +1,200 @@
+vJunos-router on n2-standard-16, image unchanged.
+
+--- one node
+=== --kind juniper_vjunosrouter --image vrnetlab/juniper_vjunos-router:26.2R1.7 --login admin:admin@123 --version-command 'show version' --timeout 50  
+# 2026-12-16T07:01:27Z /opt/measure.py --kind juniper_vjunosrouter --image vrnetlab/juniper_vjunos-router:26.2R1.7 --login admin:admin@123 --version-command show version --timeout 50
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: juniper_vjunosrouter
+      image: vrnetlab/juniper_vjunos-router:26.2R1.7
+  links:
+    - type: dummy
+      endpoint:
+        node: n1
+        interface: eth1
+host: 16 vCPU, 64293 MiB, up 141 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+minute  memory MiB  CPU vCPU
+     1        2556      1.67
+     2        2617      2.25
+     3        2602      1.99
+     4        2598      2.05
+     5        2599      1.98
+     6        2611      2.09
+     7        2643      2.07
+     8        2678      2.07
+     9        2734      2.20
+    10        2768      2.12
+    11        2812      2.26
+    12        2883      2.36
+    13        2980      2.36
+    14        3051      2.31
+    15        3144      2.37
+    16         120      2.01
+    17         122      0.93
+    18         368      0.90
+    19         363      0.91
+    20         386      0.91
+    21         333      0.91
+    22         333      0.93
+    23         335      0.92
+    24         321      0.91
+    25         305      0.90
+    26         327      0.91
+    27         140      0.91
+    28         117      0.92
+    29         144      0.91
+    30         116      0.94
+    31         363      0.90
+    32         386      0.92
+    33         327      0.91
+    34         328      0.91
+    35         314      0.91
+    36         328      0.90
+    37         331      0.90
+    38         308      0.91
+    39         157      0.91
+    40         121      0.97
+    41         117      0.92
+    42         124      0.94
+    43         379      0.90
+    44         385      0.92
+    45         433      0.91
+    46         326      0.90
+    47         362      0.90
+    48         325      0.91
+    49         340      0.91
+RESULT not healthy after 50 min; VM starts per node [409]
+RUNFAILED
+
+--- two nodes
+=== --kind juniper_vjunosrouter --image vrnetlab/juniper_vjunos-router:26.2R1.7 --login admin:admin@123 --version-command 'show version' --timeout 50 --nodes 2
+# 2026-12-16T07:01:08Z /opt/measure.py --kind juniper_vjunosrouter --image vrnetlab/juniper_vjunos-router:26.2R1.7 --login admin:admin@123 --version-command show version --timeout 50 --nodes 2
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: juniper_vjunosrouter
+      image: vrnetlab/juniper_vjunos-router:26.2R1.7
+    n2:
+      kind: juniper_vjunosrouter
+      image: vrnetlab/juniper_vjunos-router:26.2R1.7
+  links:
+    - endpoints: ["n1:eth1", "n2:eth1"]
+host: 16 vCPU, 64293 MiB, up 143 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+minute  memory MiB  CPU vCPU
+     1        5076      3.22
+     2        5148      4.46
+     3        5164      4.31
+     4        5233      4.40
+     5        5349      4.57
+     6        5471      4.49
+     7        5600      4.57
+     8        5755      4.86
+     9        5923      4.75
+    10        6041      4.49
+    11        6180      4.81
+    12        6284      4.48
+    13        6421      4.53
+    14         669      3.57
+    15         669      1.96
+    16         670      1.86
+    17         547      1.86
+    18         441      1.91
+    19         430      1.92
+    20         444      1.93
+    21         418      1.91
+    22         418      1.93
+    23         388      1.96
+    24         692      1.93
+    25         673      1.88
+    26         693      1.88
+    27         616      1.83
+    28         439      1.81
+    29         438      1.87
+    30         451      1.84
+    31         421      1.87
+    32         438      1.86
+    33         466      1.87
+    34         668      1.84
+    35         667      1.86
+    36         653      1.87
+    37         493      1.86
+    38         431      1.83
+    39         463      1.87
+    40         461      1.86
+    41         395      1.90
+    42         432      1.86
+    43         696      1.83
+    44         712      1.83
+    45         640      1.84
+    46         665      1.87
+    47         462      1.86
+    48         467      1.86
+    49         426      1.83
+RESULT not healthy after 50 min; VM starts per node [437, 431]
+RUNFAILED
+
+--- one node, run again on the same host
+# 2026-12-16T08:23:43Z /opt/measure.py --kind juniper_vjunosrouter --image vrnetlab/juniper_vjunos-router:26.2R1.7 --timeout 40 --login admin:admin@123
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: juniper_vjunosrouter
+      image: vrnetlab/juniper_vjunos-router:26.2R1.7
+  links:
+    - type: dummy
+      endpoint:
+        node: n1
+        interface: eth1
+host: 16 vCPU, 64293 MiB, up 165 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 753 s
+minute  memory MiB  CPU vCPU
+     1        2558      1.59
+     2        2603      2.10
+     3        2664      2.29
+     4        2795      2.56
+     5        2965      2.69
+     6        3089      2.53
+     7        3214      2.63
+     8        3376      2.71
+     9        3544      2.67
+    10        3569      2.12
+    11        3585      1.99
+    12        3639      2.15
+    13        3683      2.06
+    14        3718      2.23
+    15        3804      2.64
+    16        5216      3.36
+    17        5225      3.14
+    18        5228      3.10
+    19        5220      3.10
+    20        5210      3.34
+    21        5218      3.14
+    22        5227      3.11
+    23        5228      3.15
+    24        5239      3.13
+    25        5241      3.08
+    26        5221      3.09
+    27        5215      3.09
+NAMES            STATUS                    SIZE
+clab-sizing-n1   Up 27 minutes (healthy)   348MB (virtual 4.88GB)
+the node reports:
+  Junos: 26.2R1.7
+  JUNOS Routing 32-bit Compatible Version [20260619.173755_builder_junos_262_r1]
+RESULT {"kind": "juniper_vjunosrouter", "image": "vrnetlab/juniper_vjunos-router:26.2R1.7", "nodes": 1, "env": [], "assigned": ["-m 5120 -smp 4,sockets=1,cores=4,threads=1"], "vm_starts": [1], "healthy_s": 753, "mem_boot_peak_mib": 3659, "mem_idle_mib": 5219, "qemu_rss_mib": [5135], "cpu_boot_peak_vcpu": 2.87, "cpu_boot_avg_vcpu": 2.33, "cpu_idle_vcpu": 3.11, "cpu_before_vcpu": 0.04, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 316}
+
+--- that run, launcher log, shortened
+2026-12-16 08:24:21 launcher starts the VM
+2026-12-16 08:26:54 OUTPUT: @ 1797409611 [2026-12-16 08:26:51 UTC] NOTE: output to /boot/console.log
+   ... no console output for 400 s ...
+2026-12-16 08:36:48 VM started
+2026-12-16 08:36:48 Startup complete in: 0:12:27.235144
