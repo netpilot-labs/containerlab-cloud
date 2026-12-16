@@ -121,6 +121,8 @@ def main():
     p.add_argument("--login", metavar="USER:PASSWORD", help="log in over SSH at the end and run --version-command")
     p.add_argument("--version-command", default="show version")
     a = p.parse_args()
+    if a.idle < 5:
+        sys.exit("--idle must be at least 5: the idle CPU figure is an average of 5 minutes")
     if os.geteuid():
         sys.exit("run it as root: sudo python3 measure.py ...")
     if sh("docker", "ps", "-q") or qemu():
@@ -160,9 +162,14 @@ def main():
             if deploy.poll():
                 sys.exit("containerlab deploy failed:\n" + open(log.name).read())
             for n in names:
-                if n not in healthy and sh("docker", "inspect", "-f", "{{.State.Health.Status}}", n, check=False) == "healthy":
+                ok = sh("docker", "inspect", "-f", "{{.State.Health.Status}}", n, check=False) == "healthy"
+                if ok and n not in healthy:
                     healthy[n] = now
                     print(f"{n} healthy after {now:.0f} s", flush=True)
+                elif not ok and n in healthy:
+                    by_minute(samples, avail0)
+                    print(f"RESULT {n} was healthy and is not any more, after {now:.0f} s")
+                    sys.exit(1)
             if len(healthy) < a.nodes:
                 if now > a.timeout * 60:
                     by_minute(samples, avail0)
@@ -200,12 +207,15 @@ def main():
         if a.login:
             user, password = a.login.split(":", 1)
             ip = sh("docker", "inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}", names[0])
-            out = subprocess.run(
-                ["sshpass", "-p", password, "ssh", "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null",
-                 "-o", "LogLevel=ERROR", f"{user}@{ip}", a.version_command],
-                capture_output=True, text=True, timeout=90, stdin=subprocess.DEVNULL)
-            seen = [line.strip() for line in out.stdout.splitlines() if re.search(r"version|junos:", line, re.I)][:6]
-            print("the node reports:", *(seen or [f"nothing (exit {out.returncode}) {out.stderr.strip()}"]), sep="\n  ")
+            try:
+                out = subprocess.run(
+                    ["sshpass", "-p", password, "ssh", "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null",
+                     "-o", "LogLevel=ERROR", f"{user}@{ip}", a.version_command],
+                    capture_output=True, text=True, timeout=90, stdin=subprocess.DEVNULL)
+                seen = [line.strip() for line in out.stdout.splitlines() if re.search(r"version|junos:", line, re.I)][:6]
+                print("the node reports:", *(seen or [f"nothing (exit {out.returncode}) {out.stderr.strip()}"]), sep="\n  ")
+            except subprocess.TimeoutExpired:
+                print("the node reports: nothing, the login took more than 90 s")
         print("RESULT", json.dumps(result), flush=True)
     finally:
         sh("containerlab", "destroy", "-t", topo, "--cleanup", check=False)

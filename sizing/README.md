@@ -82,6 +82,6 @@ sudo python3 measure.py --kind mikrotik_chr --image mikrotik/chr:7.24.5
 sudo python3 measure.py --kind mikrotik_chr --image mikrotik/chr:7.24.5 --nodes 2
 ```
 
-Reboot between runs. The exact arguments of every run of ours are in the output files. `measure.py` gained the `vm_starts` count after those runs, so they do not show it.
+Reboot between runs. The exact arguments of every run of ours are in the output files. After those runs `measure.py` gained the `vm_starts` count, a check that nodes stay healthy while idle, and clearer handling of a slow login. The way it reads the figures did not change.
 
 Delete the VM when you are done: `gcloud compute instances delete sizing --zone=us-central1-a`.
