@@ -15,7 +15,7 @@ Terraform or Pulumi creates the VM with nested virtualization on. Ansible checks
   - [Terraform](https://developer.hashicorp.com/terraform/install) 1.6 or later, or [OpenTofu](https://opentofu.org/docs/intro/install/)
   - [Pulumi](https://www.pulumi.com/docs/iac/download-install/) with Python 3.10 or later. State is kept in `pulumi/gcp/`, so you need no Pulumi account
 - [Ansible](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html) (`ansible-core` is enough), on Linux, macOS or WSL
-- an SSH key pair
+- an SSH key pair, by default `~/.ssh/id_ed25519` (`ssh-keygen -t ed25519` creates it)
 - a Google Cloud project with billing and the Compute Engine API enabled, and the [`gcloud` CLI](https://cloud.google.com/sdk/docs/install) signed in: `gcloud auth application-default login`
 
 The VM is billed while it exists, and its disk also while the VM is stopped.
@@ -36,17 +36,22 @@ cp terraform/gcp/terraform.tfvars.example terraform/gcp/terraform.tfvars
 cp pulumi/gcp/Pulumi.lab.yaml.example pulumi/gcp/Pulumi.lab.yaml
 ```
 
-Set two values in it: your project ID, and the address you connect from (`curl -4 ifconfig.me`, followed by `/32`). Then:
+Set two values in it: your project ID, and the address you connect from. `curl -4 ifconfig.me` prints the address. Add `/32` to it, as in the example. Then:
 
 ```bash
 ./up.sh gcp          # Terraform or OpenTofu
 ./up.sh gcp pulumi   # Pulumi
 ```
 
-It took about four minutes in our runs. The last lines print the `ssh` command for the VM. Run the same command again at any time: it changes only what is missing.
+It starts without asking for confirmation and took about four minutes in our runs. While the router boots, Ansible prints some `FAILED - RETRYING` lines. That is the wait, not an error.
+
+The last lines print the `ssh` command for the VM. Run it from this folder, then look at the sample lab with `containerlab inspect --all`.
+
+Run the same command again at any time: it changes only what is missing.
 
 | Setting | Default |
 |---|---|
+| `name`, of the VM and its network | `clab-host` |
 | `zone` | `us-central1-a` |
 | `machine_type` | `n2-standard-4` |
 | `disk_gb` | `50` |
@@ -63,10 +68,12 @@ Ansible stops with a message if the VM has no `/dev/kvm`. At the end it checks t
 ## Run your own lab
 
 ```bash
-scp my-lab.clab.yml clab@<ip>:
-ssh clab@<ip>
+scp -o UserKnownHostsFile=.state/gcp.known_hosts my-lab.clab.yml clab@<ip>:
+ssh -o UserKnownHostsFile=.state/gcp.known_hosts clab@<ip>
 containerlab deploy -t my-lab.clab.yml
 ```
+
+`.state/gcp.known_hosts` holds the VM's host key. With Pulumi the file is `.state/gcp-pulumi.known_hosts`. [The sample lab](lab/vm-kind.clab.yml) shows the format of a lab file.
 
 ## Down
 
@@ -75,7 +82,7 @@ containerlab deploy -t my-lab.clab.yml
 ./down.sh gcp pulumi   # Pulumi
 ```
 
-This deletes the VM, its disk with everything on it, the firewall rule and the network. It took about two minutes in our runs.
+This deletes the VM, its disk with everything on it, the firewall rule and the network, without asking for confirmation. It took about two minutes in our runs.
 
 ## Which Google Cloud machine types have KVM
 
@@ -89,7 +96,9 @@ Compute Engine accepted the nested virtualization setting on every series below,
 
 ## How it is tested
 
-[`test/e2e.sh`](test/e2e.sh) runs up, up again (which must change nothing), then down, and saves the output in [runs](runs). The [manual commands](runs/2026-12-16-gcp-manual-commands.txt) for the same steps with `gcloud` were run too. Project IDs and public addresses in those files are replaced.
+[`test/e2e.sh`](test/e2e.sh) runs up, up again (which must change nothing), then down, and saves the output in [runs](runs). The Terraform run on `n2-standard-4` signed in with `gcloud auth application-default login`, as described above. The OpenTofu, C4 and Pulumi runs used a short-lived token from `gcloud` instead. In all of them SSH connected directly to the VM's public address.
+
+The [manual commands](runs/2026-12-16-gcp-manual-commands.txt) for the same steps with `gcloud` were run in a new project, also with a direct SSH connection. The same file shows the login through Google's Identity-Aware Proxy with port 22 closed. Project IDs and public addresses in those files are replaced.
 
 By the [NetPilot](https://www.netpilot.io) team. This is not a containerlab project. Questions and fixes: open an issue.
 

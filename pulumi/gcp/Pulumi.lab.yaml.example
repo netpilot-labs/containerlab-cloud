@@ -1,6 +1,7 @@
 config:
   clab-gcp:project: my-project
   clab-gcp:ssh_source_ranges: ["203.0.113.7/32"]
+  # clab-gcp:name: clab-host
   # clab-gcp:zone: us-central1-a
   # clab-gcp:machine_type: n2-standard-4
   # clab-gcp:disk_gb: 50
