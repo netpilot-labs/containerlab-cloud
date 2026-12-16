@@ -1,0 +1,573 @@
+Terraform v1.17.3
+ansible [core 2.22.1]
+
+$ ./up.sh gcp   # 02:34:54Z
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # google_compute_firewall.ssh will be created
+  + resource "google_compute_firewall" "ssh" {
+      + creation_timestamp = (known after apply)
+      + deletion_policy    = "DELETE"
+      + destination_ranges = (known after apply)
+      + direction          = (known after apply)
+      + enable_logging     = (known after apply)
+      + id                 = (known after apply)
+      + name               = "clab-tf-ssh"
+      + network            = (known after apply)
+      + priority           = 1000
+      + project            = "my-project"
+      + self_link          = (known after apply)
+      + source_ranges      = [
+          + "203.0.113.7/32",
+        ]
+
+      + allow {
+          + ports    = [
+              + "22",
+            ]
+          + protocol = "tcp"
+        }
+    }
+
+  # google_compute_instance.lab will be created
+  + resource "google_compute_instance" "lab" {
+      + can_ip_forward       = false
+      + cpu_platform         = (known after apply)
+      + creation_timestamp   = (known after apply)
+      + current_status       = (known after apply)
+      + deletion_policy      = "DELETE"
+      + deletion_protection  = false
+      + effective_labels     = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + id                   = (known after apply)
+      + instance_id          = (known after apply)
+      + label_fingerprint    = (known after apply)
+      + machine_type         = "n2-standard-4"
+      + metadata             = {
+          + "enable-oslogin" = "FALSE"
+          + "ssh-keys"       = "clab:ssh-ed25519 AAAA..."
+        }
+      + metadata_fingerprint = (known after apply)
+      + min_cpu_platform     = (known after apply)
+      + name                 = "clab-tf"
+      + project              = "my-project"
+      + self_link            = (known after apply)
+      + tags_fingerprint     = (known after apply)
+      + terraform_labels     = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + zone                 = "us-central1-a"
+
+      + advanced_machine_features {
+          + enable_nested_virtualization = true
+        }
+
+      + boot_disk {
+          + auto_delete                = true
+          + device_name                = (known after apply)
+          + disk_encryption_key_sha256 = (known after apply)
+          + guest_os_features          = (known after apply)
+          + kms_key_self_link          = (known after apply)
+          + mode                       = "READ_WRITE"
+          + source                     = (known after apply)
+
+          + initialize_params {
+              + architecture           = (known after apply)
+              + image                  = "ubuntu-os-cloud/ubuntu-2404-lts-amd64"
+              + labels                 = (known after apply)
+              + provisioned_iops       = (known after apply)
+              + provisioned_throughput = (known after apply)
+              + resource_policies      = (known after apply)
+              + size                   = 50
+              + snapshot               = (known after apply)
+              + type                   = "pd-balanced"
+            }
+        }
+
+      + confidential_instance_config (known after apply)
+
+      + guest_accelerator (known after apply)
+
+      + network_interface {
+          + igmp_query                  = (known after apply)
+          + internal_ipv6_prefix_length = (known after apply)
+          + ipv6_access_type            = (known after apply)
+          + ipv6_address                = (known after apply)
+          + name                        = (known after apply)
+          + network                     = (known after apply)
+          + network_attachment          = (known after apply)
+          + network_ip                  = (known after apply)
+          + parent_nic_name             = (known after apply)
+          + stack_type                  = (known after apply)
+          + subnetwork                  = (known after apply)
+          + subnetwork_project          = (known after apply)
+
+          + access_config {
+              + nat_ip       = (known after apply)
+              + network_tier = (known after apply)
+            }
+        }
+
+      + reservation_affinity (known after apply)
+
+      + scheduling (known after apply)
+    }
+
+  # google_compute_network.lab will be created
+  + resource "google_compute_network" "lab" {
+      + auto_create_subnetworks                   = false
+      + bgp_always_compare_med                    = (known after apply)
+      + bgp_best_path_selection_mode              = (known after apply)
+      + bgp_inter_region_cost                     = (known after apply)
+      + delete_bgp_always_compare_med             = false
+      + delete_default_routes_on_create           = false
+      + deletion_policy                           = "DELETE"
+      + gateway_ipv4                              = (known after apply)
+      + id                                        = (known after apply)
+      + internal_ipv6_range                       = (known after apply)
+      + mtu                                       = (known after apply)
+      + name                                      = "clab-tf"
+      + network_firewall_policy_enforcement_order = "AFTER_CLASSIC_FIREWALL"
+      + network_id                                = (known after apply)
+      + numeric_id                                = (known after apply)
+      + project                                   = "my-project"
+      + routing_mode                              = (known after apply)
+      + self_link                                 = (known after apply)
+    }
+
+  # google_compute_subnetwork.lab will be created
+  + resource "google_compute_subnetwork" "lab" {
+      + allow_subnet_cidr_routes_overlap = (known after apply)
+      + creation_timestamp               = (known after apply)
+      + deletion_policy                  = "DELETE"
+      + external_ipv6_prefix             = (known after apply)
+      + fingerprint                      = (known after apply)
+      + gateway_address                  = (known after apply)
+      + id                               = (known after apply)
+      + internal_ipv6_prefix             = (known after apply)
+      + ip_cidr_range                    = "10.10.0.0/24"
+      + ipv6_cidr_range                  = (known after apply)
+      + ipv6_gce_endpoint                = (known after apply)
+      + name                             = "clab-tf"
+      + network                          = (known after apply)
+      + private_ip_google_access         = (known after apply)
+      + private_ipv6_google_access       = (known after apply)
+      + project                          = "my-project"
+      + purpose                          = (known after apply)
+      + region                           = "us-central1"
+      + self_link                        = (known after apply)
+      + stack_type                       = (known after apply)
+      + state                            = (known after apply)
+      + subnetwork_id                    = (known after apply)
+
+      + secondary_ip_range (known after apply)
+    }
+
+Plan: 4 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + ip   = (known after apply)
+  + user = "clab"
+google_compute_network.lab: Creating...
+google_compute_network.lab: Still creating... [00m10s elapsed]
+google_compute_network.lab: Still creating... [00m20s elapsed]
+google_compute_network.lab: Creation complete after 21s [id=projects/my-project/global/networks/clab-tf]
+google_compute_subnetwork.lab: Creating...
+google_compute_firewall.ssh: Creating...
+google_compute_subnetwork.lab: Still creating... [00m10s elapsed]
+google_compute_firewall.ssh: Still creating... [00m10s elapsed]
+google_compute_subnetwork.lab: Creation complete after 12s [id=projects/my-project/regions/us-central1/subnetworks/clab-tf]
+google_compute_instance.lab: Creating...
+google_compute_firewall.ssh: Creation complete after 12s [id=projects/my-project/global/firewalls/clab-tf-ssh]
+google_compute_instance.lab: Still creating... [00m10s elapsed]
+google_compute_instance.lab: Creation complete after 17s [id=projects/my-project/zones/us-central1-a/instances/clab-tf]
+
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+ip = "203.0.113.10"
+user = "clab"
+
+PLAY [Containerlab host] *******************************************************
+
+TASK [Wait for SSH] ************************************************************
+[WARNING]: Host 'gcp' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.22/reference_appendices/interpreter_discovery.html for more information.
+ok: [gcp]
+
+TASK [Wait for the first boot to finish] ***************************************
+ok: [gcp]
+
+TASK [Look for /dev/kvm] *******************************************************
+ok: [gcp]
+
+TASK [Stop here when the host has no KVM] **************************************
+ok: [gcp] => {
+    "changed": false,
+    "msg": "/dev/kvm is present"
+}
+
+TASK [Install Docker and containerlab] *****************************************
+changed: [gcp]
+
+TASK [Log in again for the new groups] *****************************************
+
+TASK [Read the containerlab version] *******************************************
+ok: [gcp]
+
+TASK [Copy the sample lab] *****************************************************
+changed: [gcp]
+
+TASK [Look for a running lab] **************************************************
+ok: [gcp]
+
+TASK [Deploy the lab] **********************************************************
+changed: [gcp]
+
+TASK [Wait until the VM-based node is healthy] *********************************
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (59 retries left).
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (58 retries left).
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (57 retries left).
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (56 retries left).
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (55 retries left).
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (54 retries left).
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (53 retries left).
+FAILED - RETRYING: [gcp]: Wait until the VM-based node is healthy (52 retries left).
+ok: [gcp]
+
+TASK [Check that the node's VM runs on KVM] ************************************
+ok: [gcp]
+
+TASK [Ping the router from the Linux node] *************************************
+ok: [gcp]
+
+TASK [Show the result] *********************************************************
+ok: [gcp] => {
+    "msg": [
+        "containerlab 0.83.0",
+        "/dev/kvm present, clab-vm-kind-r1 healthy on KVM",
+        "3 packets transmitted, 3 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.368/0.504/0.764 ms"
+    ]
+}
+
+PLAY RECAP *********************************************************************
+gcp                        : ok=13   changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+Ready:     ssh -o UserKnownHostsFile=.state/gcp.known_hosts clab@203.0.113.10
+Take down: ./down.sh gcp
+
+$ ./up.sh gcp   # 02:38:40Z
+google_compute_network.lab: Refreshing state... [id=projects/my-project/global/networks/clab-tf]
+google_compute_subnetwork.lab: Refreshing state... [id=projects/my-project/regions/us-central1/subnetworks/clab-tf]
+google_compute_firewall.ssh: Refreshing state... [id=projects/my-project/global/firewalls/clab-tf-ssh]
+google_compute_instance.lab: Refreshing state... [id=projects/my-project/zones/us-central1-a/instances/clab-tf]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+ip = "203.0.113.10"
+user = "clab"
+
+PLAY [Containerlab host] *******************************************************
+
+TASK [Wait for SSH] ************************************************************
+[WARNING]: Host 'gcp' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.22/reference_appendices/interpreter_discovery.html for more information.
+ok: [gcp]
+
+TASK [Wait for the first boot to finish] ***************************************
+ok: [gcp]
+
+TASK [Look for /dev/kvm] *******************************************************
+ok: [gcp]
+
+TASK [Stop here when the host has no KVM] **************************************
+ok: [gcp] => {
+    "changed": false,
+    "msg": "/dev/kvm is present"
+}
+
+TASK [Install Docker and containerlab] *****************************************
+ok: [gcp]
+
+TASK [Log in again for the new groups] *****************************************
+
+TASK [Read the containerlab version] *******************************************
+ok: [gcp]
+
+TASK [Copy the sample lab] *****************************************************
+ok: [gcp]
+
+TASK [Look for a running lab] **************************************************
+ok: [gcp]
+
+TASK [Deploy the lab] **********************************************************
+skipping: [gcp]
+
+TASK [Wait until the VM-based node is healthy] *********************************
+ok: [gcp]
+
+TASK [Check that the node's VM runs on KVM] ************************************
+ok: [gcp]
+
+TASK [Ping the router from the Linux node] *************************************
+ok: [gcp]
+
+TASK [Show the result] *********************************************************
+ok: [gcp] => {
+    "msg": [
+        "containerlab 0.83.0",
+        "/dev/kvm present, clab-vm-kind-r1 healthy on KVM",
+        "3 packets transmitted, 3 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.272/0.363/0.409 ms"
+    ]
+}
+
+PLAY RECAP *********************************************************************
+gcp                        : ok=12   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+
+Ready:     ssh -o UserKnownHostsFile=.state/gcp.known_hosts clab@203.0.113.10
+Take down: ./down.sh gcp
+
+$ ./down.sh gcp   # 02:39:08Z
+google_compute_network.lab: Refreshing state... [id=projects/my-project/global/networks/clab-tf]
+google_compute_subnetwork.lab: Refreshing state... [id=projects/my-project/regions/us-central1/subnetworks/clab-tf]
+google_compute_firewall.ssh: Refreshing state... [id=projects/my-project/global/firewalls/clab-tf-ssh]
+google_compute_instance.lab: Refreshing state... [id=projects/my-project/zones/us-central1-a/instances/clab-tf]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # google_compute_firewall.ssh will be destroyed
+  - resource "google_compute_firewall" "ssh" {
+      - creation_timestamp      = "2026-12-15T18:35:19.816-08:00" -> null
+      - deletion_policy         = "DELETE" -> null
+      - destination_ranges      = [] -> null
+      - direction               = "INGRESS" -> null
+      - disabled                = false -> null
+      - id                      = "projects/my-project/global/firewalls/clab-tf-ssh" -> null
+      - name                    = "clab-tf-ssh" -> null
+      - network                 = "https://www.googleapis.com/compute/v1/projects/my-project/global/networks/clab-tf" -> null
+      - priority                = 1000 -> null
+      - project                 = "my-project" -> null
+      - self_link               = "https://www.googleapis.com/compute/v1/projects/my-project/global/firewalls/clab-tf-ssh" -> null
+      - source_ranges           = [
+          - "203.0.113.7/32",
+        ] -> null
+      - source_service_accounts = [] -> null
+      - source_tags             = [] -> null
+      - target_service_accounts = [] -> null
+      - target_tags             = [] -> null
+        # (1 unchanged attribute hidden)
+
+      - allow {
+          - ports    = [
+              - "22",
+            ] -> null
+          - protocol = "tcp" -> null
+        }
+    }
+
+  # google_compute_instance.lab will be destroyed
+  - resource "google_compute_instance" "lab" {
+      - can_ip_forward             = false -> null
+      - cpu_platform               = "Intel Cascade Lake" -> null
+      - creation_timestamp         = "2026-12-15T18:35:32.183-08:00" -> null
+      - current_status             = "RUNNING" -> null
+      - deletion_policy            = "DELETE" -> null
+      - deletion_protection        = false -> null
+      - effective_labels           = {
+          - "goog-terraform-provisioned" = "true"
+        } -> null
+      - enable_display             = false -> null
+      - id                         = "projects/my-project/zones/us-central1-a/instances/clab-tf" -> null
+      - instance_id                = "3093531506015749659" -> null
+      - label_fingerprint          = "vezUS-42LLM=" -> null
+      - labels                     = {} -> null
+      - machine_type               = "n2-standard-4" -> null
+      - metadata                   = {
+          - "enable-oslogin" = "FALSE"
+          - "ssh-keys"       = "clab:ssh-ed25519 AAAA..."
+        } -> null
+      - metadata_fingerprint       = "aQfbSf6Xiks=" -> null
+      - name                       = "clab-tf" -> null
+      - project                    = "my-project" -> null
+      - resource_policies          = [] -> null
+      - self_link                  = "https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/instances/clab-tf" -> null
+      - tags                       = [] -> null
+      - tags_fingerprint           = "42WmSpB8rSM=" -> null
+      - terraform_labels           = {
+          - "goog-terraform-provisioned" = "true"
+        } -> null
+      - zone                       = "us-central1-a" -> null
+        # (4 unchanged attributes hidden)
+
+      - advanced_machine_features {
+          - enable_nested_virtualization = true -> null
+          - enable_uefi_networking       = false -> null
+          - threads_per_core             = 0 -> null
+          - visible_core_count           = 0 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - boot_disk {
+          - auto_delete                     = true -> null
+          - device_name                     = "persistent-disk-0" -> null
+          - force_attach                    = false -> null
+          - guest_os_features               = [
+              - "VIRTIO_SCSI_MULTIQUEUE",
+              - "SEV_CAPABLE",
+              - "SEV_SNP_CAPABLE",
+              - "SEV_LIVE_MIGRATABLE",
+              - "SEV_LIVE_MIGRATABLE_V2",
+              - "SNP_SVSM_CAPABLE",
+              - "IDPF",
+              - "TDX_CAPABLE",
+              - "SUSPEND_SAFE_FPR",
+              - "UEFI_COMPATIBLE",
+              - "GVNIC",
+            ] -> null
+          - mode                            = "READ_WRITE" -> null
+          - source                          = "https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/disks/clab-tf" -> null
+            # (6 unchanged attributes hidden)
+
+          - initialize_params {
+              - architecture                = "X86_64" -> null
+              - enable_confidential_compute = false -> null
+              - image                       = "https://www.googleapis.com/compute/v1/projects/ubuntu-os-cloud/global/images/ubuntu-2404-noble-amd64-v20261210" -> null
+              - labels                      = {} -> null
+              - provisioned_iops            = 0 -> null
+              - provisioned_throughput      = 0 -> null
+              - replica_zones               = [] -> null
+              - resource_manager_tags       = {} -> null
+              - resource_policies           = [] -> null
+              - size                        = 50 -> null
+              - type                        = "pd-balanced" -> null
+                # (2 unchanged attributes hidden)
+            }
+        }
+
+      - network_interface {
+          - internal_ipv6_prefix_length = 0 -> null
+          - name                        = "nic0" -> null
+          - network                     = "https://www.googleapis.com/compute/v1/projects/my-project/global/networks/clab-tf" -> null
+          - network_ip                  = "10.10.0.2" -> null
+          - queue_count                 = 0 -> null
+          - stack_type                  = "IPV4_ONLY" -> null
+          - subnetwork                  = "https://www.googleapis.com/compute/v1/projects/my-project/regions/us-central1/subnetworks/clab-tf" -> null
+          - subnetwork_project          = "my-project" -> null
+          - vlan                        = 0 -> null
+            # (6 unchanged attributes hidden)
+
+          - access_config {
+              - nat_ip                 = "203.0.113.10" -> null
+              - network_tier           = "PREMIUM" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+
+      - scheduling {
+          - automatic_restart           = true -> null
+          - availability_domain         = 0 -> null
+          - host_error_timeout_seconds  = 0 -> null
+          - min_node_cpus               = 0 -> null
+          - on_host_maintenance         = "MIGRATE" -> null
+          - preemptible                 = false -> null
+          - provisioning_model          = "STANDARD" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - shielded_instance_config {
+          - enable_integrity_monitoring = true -> null
+          - enable_secure_boot          = false -> null
+          - enable_vtpm                 = true -> null
+        }
+    }
+
+  # google_compute_network.lab will be destroyed
+  - resource "google_compute_network" "lab" {
+      - auto_create_subnetworks                   = false -> null
+      - bgp_always_compare_med                    = false -> null
+      - bgp_best_path_selection_mode              = "LEGACY" -> null
+      - delete_bgp_always_compare_med             = false -> null
+      - delete_default_routes_on_create           = false -> null
+      - deletion_policy                           = "DELETE" -> null
+      - enable_ula_internal_ipv6                  = false -> null
+      - id                                        = "projects/my-project/global/networks/clab-tf" -> null
+      - mtu                                       = 0 -> null
+      - name                                      = "clab-tf" -> null
+      - network_firewall_policy_enforcement_order = "AFTER_CLASSIC_FIREWALL" -> null
+      - network_id                                = "1361048128098944573" -> null
+      - numeric_id                                = "1361048128098944573" -> null
+      - project                                   = "my-project" -> null
+      - routing_mode                              = "REGIONAL" -> null
+      - self_link                                 = "https://www.googleapis.com/compute/v1/projects/my-project/global/networks/clab-tf" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # google_compute_subnetwork.lab will be destroyed
+  - resource "google_compute_subnetwork" "lab" {
+      - allow_subnet_cidr_routes_overlap = false -> null
+      - creation_timestamp               = "2026-12-15T18:35:20.001-08:00" -> null
+      - deletion_policy                  = "DELETE" -> null
+      - gateway_address                  = "10.10.0.1" -> null
+      - id                               = "projects/my-project/regions/us-central1/subnetworks/clab-tf" -> null
+      - ip_cidr_range                    = "10.10.0.0/24" -> null
+      - name                             = "clab-tf" -> null
+      - network                          = "https://www.googleapis.com/compute/v1/projects/my-project/global/networks/clab-tf" -> null
+      - private_ip_google_access         = false -> null
+      - private_ipv6_google_access       = "DISABLE_GOOGLE_ACCESS" -> null
+      - project                          = "my-project" -> null
+      - purpose                          = "PRIVATE" -> null
+      - region                           = "us-central1" -> null
+      - self_link                        = "https://www.googleapis.com/compute/v1/projects/my-project/regions/us-central1/subnetworks/clab-tf" -> null
+      - stack_type                       = "IPV4_ONLY" -> null
+      - subnetwork_id                    = 176678353259742728 -> null
+        # (11 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 4 to destroy.
+
+Changes to Outputs:
+  - ip   = "203.0.113.10" -> null
+  - user = "clab" -> null
+google_compute_firewall.ssh: Destroying... [id=projects/my-project/global/firewalls/clab-tf-ssh]
+google_compute_instance.lab: Destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf]
+google_compute_firewall.ssh: Still destroying... [id=projects/my-project/global/firewalls/clab-tf-ssh, 00m10s elapsed]
+google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf, 00m10s elapsed]
+google_compute_firewall.ssh: Destruction complete after 11s
+google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf, 00m20s elapsed]
+google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf, 00m30s elapsed]
+google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf, 00m40s elapsed]
+google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf, 00m50s elapsed]
+google_compute_instance.lab: Still destroying... [id=projects/my-project/zones/us-central1-a/instances/clab-tf, 01m00s elapsed]
+google_compute_instance.lab: Destruction complete after 1m2s
+google_compute_subnetwork.lab: Destroying... [id=projects/my-project/regions/us-central1/subnetworks/clab-tf]
+google_compute_subnetwork.lab: Still destroying... [id=projects/my-project/regions/us-central1/subnetworks/clab-tf, 00m10s elapsed]
+google_compute_subnetwork.lab: Destruction complete after 11s
+google_compute_network.lab: Destroying... [id=projects/my-project/global/networks/clab-tf]
+google_compute_network.lab: Still destroying... [id=projects/my-project/global/networks/clab-tf, 00m10s elapsed]
+google_compute_network.lab: Still destroying... [id=projects/my-project/global/networks/clab-tf, 00m20s elapsed]
+google_compute_network.lab: Still destroying... [id=projects/my-project/global/networks/clab-tf, 00m30s elapsed]
+google_compute_network.lab: Destruction complete after 32s
+
+Destroy complete! Resources: 4 destroyed.
+
+# 02:40:57Z

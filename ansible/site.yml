@@ -1,0 +1,86 @@
+# Turns an Ubuntu VM into a containerlab host and proves it with a lab that has one VM-based node.
+# Safe to run again: a host that is ready and a lab that runs are left as they are.
+- name: Containerlab host
+  hosts: all
+  gather_facts: false
+  vars:
+    lab: vm-kind
+    vm_node: "clab-{{ lab }}-r1"
+    linux_node: "clab-{{ lab }}-h1"
+
+  pre_tasks:
+    - name: Wait for SSH
+      ansible.builtin.wait_for_connection:
+        timeout: 300
+
+    - name: Wait for the first boot to finish
+      ansible.builtin.command: cloud-init status --wait
+      changed_when: false
+
+  tasks:
+    - name: Look for /dev/kvm
+      ansible.builtin.stat:
+        path: /dev/kvm
+      register: kvm
+
+    - name: Stop here when the host has no KVM
+      ansible.builtin.assert:
+        that: kvm.stat.exists
+        fail_msg: >-
+          /dev/kvm is missing, so VM-based kinds cannot run on this host. Choose a machine type with nested
+          virtualization.
+        success_msg: /dev/kvm is present
+
+    # The project's own setup script: Docker, containerlab and the groups that let the user run both.
+    - name: Install Docker and containerlab
+      ansible.builtin.shell:
+        cmd: set -o pipefail && curl -fsSL https://containerlab.dev/setup | sudo -E bash -s "all"
+        creates: /usr/bin/containerlab
+        executable: /bin/bash
+
+    - name: Log in again for the new groups
+      ansible.builtin.meta: reset_connection
+
+    - name: Read the containerlab version
+      ansible.builtin.command: containerlab version --short
+      register: version
+      changed_when: false
+
+    - name: Copy the sample lab
+      ansible.builtin.copy:
+        src: "../lab/{{ lab }}.clab.yml"
+        dest: "~/{{ lab }}.clab.yml"
+        mode: "0644"
+
+    - name: Look for a running lab
+      ansible.builtin.command: docker ps --quiet --filter label=containerlab={{ lab }}
+      register: running
+      changed_when: false
+
+    - name: Deploy the lab
+      ansible.builtin.command: containerlab deploy -t {{ lab }}.clab.yml
+      when: running.stdout_lines | length < 2
+      changed_when: true
+
+    - name: Wait until the VM-based node is healthy
+      ansible.builtin.command: docker inspect --format {{ '{{.State.Health.Status}}' | quote }} {{ vm_node }}
+      register: health
+      until: health.stdout == "healthy"
+      retries: 60
+      delay: 5
+      changed_when: false
+
+    - name: Check that the node's VM runs on KVM
+      ansible.builtin.command: docker top {{ vm_node }}
+      register: top
+      changed_when: false
+      failed_when: "'-accel kvm' not in top.stdout"
+
+    - name: Ping the router from the Linux node
+      ansible.builtin.command: docker exec {{ linux_node }} ping -c 3 192.168.10.1
+      register: ping
+      changed_when: false
+
+    - name: Show the result
+      ansible.builtin.debug:
+        msg: "{{ ['containerlab ' ~ version.stdout, '/dev/kvm present, ' ~ vm_node ~ ' healthy on KVM'] + ping.stdout_lines[-2:] }}"

@@ -1,0 +1,16 @@
+# 2026-12-16T02:14:01Z --enable-nested-virtualization, Ubuntu 24.04
+c3d-standard-4 | created in us-central1-a | KVMCHECK dev_kvm=no cpu_flags=0 cpu=AMD EPYC 9B14
+n4d-standard-2 | created in us-central1-a | KVMCHECK dev_kvm=yes cpu_flags=2 cpu=AMD EPYC 9B45
+c3-standard-4 | created in us-central1-a | KVMCHECK dev_kvm=yes cpu_flags=8 cpu=Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+c4d-standard-2 | created in us-central1-a | KVMCHECK dev_kvm=no cpu_flags=0 cpu=AMD EPYC 9B45
+n2d-standard-2 | created in us-central1-a | KVMCHECK dev_kvm=no cpu_flags=0 cpu=AMD EPYC 7B13
+n2-standard-2 | created in us-central1-a | KVMCHECK dev_kvm=yes cpu_flags=4 cpu=Intel(R) Xeon(R) CPU @ 2.80GHz
+c2-standard-4 | created in us-central1-a | KVMCHECK dev_kvm=yes cpu_flags=8 cpu=Intel(R) Xeon(R) CPU @ 3.10GHz
+n4-standard-2 | created in us-central1-a | KVMCHECK dev_kvm=yes cpu_flags=4 cpu=INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.10GHz
+n1-standard-2 | created in us-central1-a | KVMCHECK dev_kvm=yes cpu_flags=4 cpu=Intel(R) Xeon(R) CPU @ 2.30GHz
+t2d-standard-2 | created in us-central1-a | KVMCHECK dev_kvm=no cpu_flags=0 cpu=AMD EPYC 7B13
+c4-standard-2 | created in us-central1-a | KVMCHECK dev_kvm=yes cpu_flags=4 cpu=INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
+c4a-standard-2 | created in us-central1-b | KVMCHECK dev_kvm=no cpu_flags=0 cpu=Neoverse-V2
+t2a-standard-2 | created in us-central1-a | KVMCHECK dev_kvm=no cpu_flags=0 cpu=Neoverse-N1
+e2-standard-2 | created in us-central1-a | KVMCHECK dev_kvm=no cpu_flags=0 cpu=Intel(R) Xeon(R) CPU @ 2.20GHz
+# left running: 

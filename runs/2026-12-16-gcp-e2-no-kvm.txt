@@ -1,0 +1,50 @@
+# Two E2 VMs created with --enable-nested-virtualization, Ubuntu 24.04, containerlab 0.83.0, 2026-12-16 (UTC)
+
+## 1. A kind that requires KVM (generic_vm, e2-standard-2): the check, then containerlab deploy
+grep rc=1
+ls: cannot access '/dev/kvm': No such file or directory
+    version: 0.83.0
+02:11:52 INFO Containerlab started version=0.83.0
+02:11:52 INFO Parsing & checking topology file=t.clab.yml
+02:11:52 INFO Creating docker network name=clab IPv4 subnet=172.20.20.0/24 IPv6 subnet=3fff:172:20:20::/64 MTU=0
+          
+   ERROR  
+          
+  Cpu virtualization support is required for node "vm1" (generic_vm).                                                 
+deploy rc=1
+
+## 2. ../lab/vm-kind.clab.yml (mikrotik_chr, e2-standard-4): deploys, in software emulation
+clab-nokvm  us-central1-a  e2-standard-4               10.128.0.18  203.0.113.10  RUNNING
+ls: cannot access '/dev/kvm': No such file or directory
+docker.io/mikrotik/chr:7.24.5
+docker.io/library/alpine:3.22
+02:16:33 INFO Containerlab started version=0.83.0
+02:16:33 INFO Parsing & checking topology file=vm-kind.clab.yml
+02:16:33 INFO Creating docker network name=clab IPv4 subnet=172.20.20.0/24 IPv6 subnet=3fff:172:20:20::/64 MTU=0
+02:16:34 INFO Creating lab directory path=/home/clab/clab-vm-kind
+02:16:34 INFO Creating container name=h1
+02:16:34 INFO Creating container name=r1
+02:16:37 INFO Created link: r1:eth1 (ether2) ▪┄┄▪ h1:eth1
+02:16:37 INFO Executed command node=h1 command="ip address add 192.168.10.2/24 dev eth1" stdout=""
+02:16:37 INFO Adding host entries path=/etc/hosts
+02:16:37 INFO Adding SSH config for nodes path=/etc/ssh/ssh_config.d/clab-vm-kind.conf
+╭─────────────────┬─────────────────────┬────────────────────┬───────────────────╮
+│       Name      │      Kind/Image     │        State       │   IPv4/6 Address  │
+├─────────────────┼─────────────────────┼────────────────────┼───────────────────┤
+│ clab-vm-kind-h1 │ linux               │ running            │ 172.20.20.2       │
+│                 │ alpine:3.22         │                    │ 3fff:172:20:20::2 │
+├─────────────────┼─────────────────────┼────────────────────┼───────────────────┤
+│ clab-vm-kind-r1 │ mikrotik_chr        │ running            │ 172.20.20.3       │
+│                 │ mikrotik/chr:7.24.5 │ (health: starting) │ 3fff:172:20:20::3 │
+╰─────────────────┴─────────────────────┴────────────────────┴───────────────────╯
+healthy after 81 s
+chr-launch: no /dev/kvm: running under TCG emulation (slow boot)
+PING 192.168.10.1 (192.168.10.1): 56 data bytes
+64 bytes from 192.168.10.1: seq=0 ttl=64 time=5.989 ms
+64 bytes from 192.168.10.1: seq=1 ttl=64 time=1.052 ms
+64 bytes from 192.168.10.1: seq=2 ttl=64 time=1.171 ms
+
+--- 192.168.10.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 1.052/2.737/5.989 ms
+

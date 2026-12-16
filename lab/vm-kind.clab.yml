@@ -1,0 +1,16 @@
+# One VM-based node (MikroTik RouterOS CHR, a public image) and one Linux container on a single link.
+name: vm-kind
+topology:
+  nodes:
+    r1:
+      kind: mikrotik_chr
+      image: mikrotik/chr:7.24.5
+      startup-config: |
+        /ip address add address=192.168.10.1/24 interface=ether2
+    h1:
+      kind: linux
+      image: alpine:3.22
+      exec:
+        - ip address add 192.168.10.2/24 dev eth1
+  links:
+    - endpoints: ["r1:ether2", "h1:eth1"]

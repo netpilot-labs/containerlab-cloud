@@ -1,0 +1,184 @@
+# The manual commands of the containerlab docs page, run as written on 2026-12-16 (UTC), over an IAP tunnel
+
+## local
+gcloud config set compute/zone us-central1-a
+
+gcloud compute instances create clab-host \
+  --machine-type=n2-standard-4 \
+  --enable-nested-virtualization \
+  --image-family=ubuntu-2404-lts-amd64 \
+  --image-project=ubuntu-os-cloud \
+  --boot-disk-size=50GB
+Updated property [compute/zone].
+WARNING: You have selected a disk size of under [200GB]. This may result in poor I/O performance. For more information, see: https://developers.google.com/compute/docs/disks#performance.
+Created [https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/instances/clab-host].
+WARNING: Some requests generated warnings:
+ - Disk size: '50 GB' is larger than image size: '10 GB'. You might need to resize the root repartition manually if the operating system does not support automatic resizing. See https://cloud.google.com/compute/docs/disks/add-persistent-disk#resize_pd for details.
+
+NAME       ZONE           MACHINE_TYPE   PREEMPTIBLE  INTERNAL_IP  EXTERNAL_IP     STATUS
+clab-host  us-central1-a  n2-standard-4               10.128.0.24  203.0.113.10  RUNNING
+
+rc 0
+## ssh ok
+
+## VM
+ls -l /dev/kvm
+grep -m1 -oE "vmx|svm" /proc/cpuinfo | head -n 1
+
+crw-rw---- 1 root kvm 10, 232 Dec 16 02:32 /dev/kvm
+vmx
+
+rc 0
+
+## VM
+curl -sL https://containerlab.dev/setup | sudo -E bash -s "all"
+s not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following NEW packages will be installed:
+  containerlab
+0 upgraded, 1 newly installed, 0 to remove and 22 not upgraded.
+Need to get 27.1 MB of archives.
+After this operation, 84.3 MB of additional disk space will be used.
+Get:1 https://netdevops.fury.site/apt  containerlab 0.83.0 [27.1 MB]
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+Fetched 27.1 MB in 1s (31.7 MB/s)
+Selecting previously unselected package containerlab.
+Preparing to unpack .../containerlab_0.83.0_amd64.deb ...
+Unpacking containerlab (0.83.0) ...
+Setting up containerlab (0.83.0) ...
+Please run the command 'sudo usermod -aG clab_admins $USER && newgrp clab_admins' to ensure that you are part of the Container admin group. You can check this by running 'groups'.
+\\debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+clab_admins group exists
+
+rc 0
+## ssh ok
+
+## VM
+cat > vm-kind.clab.yml <<'EOF'
+name: vm-kind
+topology:
+  nodes:
+    r1:
+      kind: mikrotik_chr
+      image: mikrotik/chr:7.24.5
+      startup-config: |
+        /ip address add address=192.168.10.1/24 interface=ether2
+    h1:
+      kind: linux
+      image: alpine:3.22
+      exec:
+        - ip address add 192.168.10.2/24 dev eth1
+  links:
+    - endpoints: ["r1:ether2", "h1:eth1"]
+EOF
+
+containerlab deploy -t vm-kind.clab.yml
+
+02:35:25 INFO Containerlab started version=0.83.0
+02:35:25 INFO Parsing & checking topology file=vm-kind.clab.yml
+02:35:26 INFO Creating docker network name=clab IPv4 subnet=172.20.20.0/24 IPv6 subnet=3fff:172:20:20::/64 MTU=0
+02:35:26 INFO Pulling image image=docker.io/mikrotik/chr:7.24.5
+02:35:26 INFO Pulling image image=docker.io/library/alpine:3.22
+02:35:27 INFO Done pulling image image=docker.io/library/alpine:3.22
+02:35:29 INFO Done pulling image image=docker.io/mikrotik/chr:7.24.5
+02:35:29 INFO Creating lab directory path=/home/clab/clab-vm-kind
+02:35:29 INFO Creating container name=h1
+02:35:29 INFO Creating container name=r1
+02:35:31 INFO Created link: r1:eth1 (ether2) ▪┄┄▪ h1:eth1
+02:35:31 INFO Executed command node=h1 command="ip address add 192.168.10.2/24 dev eth1" stdout=""
+02:35:31 INFO Adding host entries path=/etc/hosts
+02:35:31 INFO Adding SSH config for nodes path=/etc/ssh/ssh_config.d/clab-vm-kind.conf
+╭─────────────────┬─────────────────────┬────────────────────┬───────────────────╮
+│       Name      │      Kind/Image     │        State       │   IPv4/6 Address  │
+├─────────────────┼─────────────────────┼────────────────────┼───────────────────┤
+│ clab-vm-kind-h1 │ linux               │ running            │ 172.20.20.2       │
+│                 │ alpine:3.22         │                    │ 3fff:172:20:20::2 │
+├─────────────────┼─────────────────────┼────────────────────┼───────────────────┤
+│ clab-vm-kind-r1 │ mikrotik_chr        │ running            │ 172.20.20.3       │
+│                 │ mikrotik/chr:7.24.5 │ (health: starting) │ 3fff:172:20:20::3 │
+╰─────────────────┴─────────────────────┴────────────────────┴───────────────────╯
+
+rc 0
+
+## VM
+containerlab inspect -t vm-kind.clab.yml
+
+02:36:53 INFO Parsing & checking topology file=vm-kind.clab.yml
+╭─────────────────┬─────────────────────┬───────────┬───────────────────╮
+│       Name      │      Kind/Image     │   State   │   IPv4/6 Address  │
+├─────────────────┼─────────────────────┼───────────┼───────────────────┤
+│ clab-vm-kind-h1 │ linux               │ running   │ 172.20.20.2       │
+│                 │ alpine:3.22         │           │ 3fff:172:20:20::2 │
+├─────────────────┼─────────────────────┼───────────┼───────────────────┤
+│ clab-vm-kind-r1 │ mikrotik_chr        │ running   │ 172.20.20.3       │
+│                 │ mikrotik/chr:7.24.5 │ (healthy) │ 3fff:172:20:20::3 │
+╰─────────────────┴─────────────────────┴───────────┴───────────────────╯
+
+rc 0
+
+## VM
+docker top clab-vm-kind-r1 | grep -oE "[-]accel [a-z]+"
+docker exec clab-vm-kind-h1 ping -c 3 192.168.10.1
+
+-accel kvm
+PING 192.168.10.1 (192.168.10.1): 56 data bytes
+64 bytes from 192.168.10.1: seq=0 ttl=64 time=0.969 ms
+64 bytes from 192.168.10.1: seq=1 ttl=64 time=0.440 ms
+64 bytes from 192.168.10.1: seq=2 ttl=64 time=0.391 ms
+
+--- 192.168.10.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.391/0.600/0.969 ms
+
+rc 0
+
+## VM
+containerlab destroy -t vm-kind.clab.yml --cleanup
+
+02:37:05 INFO Parsing & checking topology file=vm-kind.clab.yml
+02:37:05 INFO Parsing & checking topology file=vm-kind.clab.yml
+02:37:05 INFO Destroying lab name=vm-kind
+02:37:05 INFO Removed container name=clab-vm-kind-h1
+02:37:05 INFO Removed container name=clab-vm-kind-r1
+02:37:05 INFO Removing host entries path=/etc/hosts
+02:37:05 INFO Removing SSH config path=/etc/ssh/ssh_config.d/clab-vm-kind.conf
+
+rc 0
+
+## local
+gcloud compute instances stop clab-host
+Stopping instance(s) clab-host...
+.................................................................................................................................................................................done.
+Updated [https://compute.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/instances/clab-host].
+
+rc 0
+
+## local
+gcloud compute instances delete clab-host
+Deleted [https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/instances/clab-host].
+
+rc 0

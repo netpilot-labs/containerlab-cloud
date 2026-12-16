@@ -1,0 +1,85 @@
+# Deploy containerlab on Google Cloud with Terraform and Ansible
+
+One command creates a cloud VM that can run [containerlab](https://containerlab.dev) labs, including the kinds that need KVM (VM-based kinds, such as those built with [vrnetlab](https://containerlab.dev/manual/vrnetlab/)). One command deletes it again.
+
+Terraform creates the VM with nested virtualization on. Ansible checks `/dev/kvm`, installs Docker and containerlab, deploys a small lab with one VM-based router and verifies it.
+
+| Cloud | Up | Down | Last verified | Output |
+|---|---|---|---|---|
+| Google Cloud | `./up.sh gcp` | `./down.sh gcp` | 2026-12-16, containerlab 0.83.0 | [Terraform](runs/2026-12-16-gcp-terraform.txt), [OpenTofu](runs/2026-12-16-gcp-tofu.txt), [Terraform on C4](runs/2026-12-16-gcp-terraform-c4-standard-4.txt) |
+
+## Before you start
+
+- [Terraform](https://developer.hashicorp.com/terraform/install) 1.6 or later, or [OpenTofu](https://opentofu.org/docs/intro/install/)
+- [Ansible](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html) (`ansible-core` is enough), on Linux, macOS or WSL
+- an SSH key pair
+- a Google Cloud project with billing and the Compute Engine API enabled, and the [`gcloud` CLI](https://cloud.google.com/sdk/docs/install) signed in: `gcloud auth application-default login`
+
+The VM is billed while it exists, and its disk also while the VM is stopped.
+
+## Up
+
+```bash
+git clone https://github.com/netpilot-labs/containerlab-cloud
+cd containerlab-cloud
+cp terraform/gcp/terraform.tfvars.example terraform/gcp/terraform.tfvars
+```
+
+Set two values in `terraform.tfvars`: your project ID, and the address you connect from (`curl -4 ifconfig.me`, followed by `/32`). Then:
+
+```bash
+./up.sh gcp
+```
+
+It took about four minutes in our runs. The last lines print the `ssh` command for the VM. Run `./up.sh gcp` again at any time: it changes only what is missing.
+
+| Setting | Default |
+|---|---|
+| `zone` | `us-central1-a` |
+| `machine_type` | `n2-standard-4` |
+| `disk_gb` | `50` |
+| `ssh_public_key` | `~/.ssh/id_ed25519.pub` |
+
+## What it creates
+
+- **In your project:** a VPC network with one subnet, a firewall rule that allows SSH from your address only, and one Ubuntu 24.04 VM with no service account.
+- **On the VM:** Docker and containerlab, from containerlab's [quick setup script](https://containerlab.dev/install/#quick-setup).
+- **The sample lab:** [lab/vm-kind.clab.yml](lab/vm-kind.clab.yml), a MikroTik RouterOS CHR router, which runs as a VM inside its container, linked to a Linux container. Both images are public.
+
+Ansible stops with a message if the VM has no `/dev/kvm`. At the end it checks that the router's VM runs on KVM and pings the router from the Linux container.
+
+## Run your own lab
+
+```bash
+scp my-lab.clab.yml clab@<ip>:
+ssh clab@<ip>
+containerlab deploy -t my-lab.clab.yml
+```
+
+## Down
+
+```bash
+./down.sh gcp
+```
+
+This deletes the VM, its disk with everything on it, the firewall rule and the network. It took about two minutes in our runs.
+
+## Which Google Cloud machine types have KVM
+
+Compute Engine accepted the nested virtualization setting on every series below, also on those that then have no `/dev/kvm`. We started one VM of each on 2026-12-16 with [checks/gcp-machine-types.sh](checks/gcp-machine-types.sh) ([output](runs/2026-12-16-gcp-machine-types.txt)):
+
+| `/dev/kvm` present | `/dev/kvm` missing |
+|---|---|
+| N1, N2, N4, N4D, C2, C3, C4 | E2, N2D, T2D, T2A, C3D, C4A, C4D |
+
+[What containerlab does on a host without KVM](runs/2026-12-16-gcp-e2-no-kvm.txt): a kind that requires it stops at deploy. MikroTik CHR deploys and runs in software emulation.
+
+## How it is tested
+
+[`test/e2e.sh`](test/e2e.sh) runs up, up again (which must change nothing), then down, and saves the output in [runs](runs). The [manual commands](runs/2026-12-16-gcp-manual-commands.txt) for the same steps with `gcloud` were run too. Project IDs and public addresses in those files are replaced.
+
+By the [NetPilot](https://www.netpilot.io) team. This is not a containerlab project. Questions and fixes: open an issue.
+
+## License
+
+[BSD 3-Clause](LICENSE)
