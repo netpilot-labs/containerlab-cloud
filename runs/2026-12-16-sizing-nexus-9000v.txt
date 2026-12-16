@@ -1,0 +1,199 @@
+=== --kind cisco_n9kv --image vrnetlab/cisco_n9kv:9300-lite-10.3.10.M --login admin:admin --version-command 'show version'
+# 2026-12-16T03:24:25Z /opt/measure.py --kind cisco_n9kv --image vrnetlab/cisco_n9kv:9300-lite-10.3.10.M --login admin:admin --version-command show version
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: cisco_n9kv
+      image: vrnetlab/cisco_n9kv:9300-lite-10.3.10.M
+  links:
+    - type: dummy
+      endpoint:
+        node: n1
+        interface: eth1
+host: 8 vCPU, 32088 MiB, up 144 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 276 s
+minute  memory MiB  CPU vCPU
+     1        5146      1.43
+     2        6496      1.88
+     3       10065      2.59
+     4       10049      1.51
+     5       10063      0.68
+     6       10065      0.25
+     7       10067      0.28
+     8       10068      0.33
+     9       10071      0.24
+    10       10078      0.26
+    11       10076      0.23
+    12       10081      0.23
+    13       10077      0.32
+    14       10076      0.31
+    15       10078      0.26
+    16       10083      0.24
+    17       10081      0.25
+    18       10087      0.27
+    19       10088      0.30
+NAMES            STATUS                    SIZE
+clab-sizing-n1   Up 19 minutes (healthy)   2.3GB (virtual 4.89GB)
+the node reports:
+  Nexus 9000v is a demo version of the Nexus Operating System
+  BIOS: version
+  NXOS: version 10.3(10) [Maintenance Release]
+  System version:
+RESULT {"kind": "cisco_n9kv", "image": "vrnetlab/cisco_n9kv:9300-lite-10.3.10.M", "nodes": 1, "env": [], "assigned": ["-m 10240 -smp 4"], "healthy_s": 276, "mem_boot_peak_mib": 10068, "mem_idle_mib": 10087, "qemu_rss_mib": [9979], "cpu_boot_peak_vcpu": 3.29, "cpu_boot_avg_vcpu": 1.74, "cpu_idle_vcpu": 0.27, "cpu_before_vcpu": 0.0, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 2305}
+=== --kind cisco_n9kv --image vrnetlab/cisco_n9kv:9300-lite-10.3.10.M --login admin:admin --version-command 'show version' --nodes 2
+# 2026-12-16T03:47:21Z /opt/measure.py --kind cisco_n9kv --image vrnetlab/cisco_n9kv:9300-lite-10.3.10.M --login admin:admin --version-command show version --nodes 2
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: cisco_n9kv
+      image: vrnetlab/cisco_n9kv:9300-lite-10.3.10.M
+    n2:
+      kind: cisco_n9kv
+      image: vrnetlab/cisco_n9kv:9300-lite-10.3.10.M
+  links:
+    - endpoints: ["n1:eth1", "n2:eth1"]
+host: 8 vCPU, 32088 MiB, up 142 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 303 s
+clab-sizing-n2 healthy after 303 s
+minute  memory MiB  CPU vCPU
+     1        8785      2.74
+     2       13005      3.45
+     3       19786      5.84
+     4       19774      3.62
+     5       19786      3.38
+     6       19784      0.66
+     7       19787      0.56
+     8       19800      0.56
+     9       19790      0.54
+    10       19786      0.53
+    11       19780      0.72
+    12       19783      0.69
+    13       19786      0.64
+    14       19787      0.63
+    15       19780      0.64
+    16       19778      0.64
+    17       19781      0.75
+    18       19789      0.62
+    19       19780      0.62
+    20       19779      0.59
+NAMES            STATUS                    SIZE
+clab-sizing-n2   Up 20 minutes (healthy)   2.3GB (virtual 4.89GB)
+clab-sizing-n1   Up 20 minutes (healthy)   2.31GB (virtual 4.89GB)
+the node reports:
+  Nexus 9000v is a demo version of the Nexus Operating System
+  BIOS: version
+  NXOS: version 10.3(10) [Maintenance Release]
+  System version:
+RESULT {"kind": "cisco_n9kv", "image": "vrnetlab/cisco_n9kv:9300-lite-10.3.10.M", "nodes": 2, "env": [], "assigned": ["-m 10240 -smp 4"], "healthy_s": 303, "mem_boot_peak_mib": 19800, "mem_idle_mib": 19779, "qemu_rss_mib": [9748, 9877], "cpu_boot_peak_vcpu": 6.93, "cpu_boot_avg_vcpu": 3.81, "cpu_idle_vcpu": 0.64, "cpu_before_vcpu": 0.0, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 4610}
+=== --kind cisco_n9kv --image vrnetlab/cisco_n9kv:9300-lite-10.3.10.M --login admin:admin --version-command 'show version'
+# 2026-12-16T04:10:50Z /opt/measure.py --kind cisco_n9kv --image vrnetlab/cisco_n9kv:9300-lite-10.3.10.M --login admin:admin --version-command show version
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: cisco_n9kv
+      image: vrnetlab/cisco_n9kv:9300-lite-10.3.10.M
+  links:
+    - type: dummy
+      endpoint:
+        node: n1
+        interface: eth1
+host: 8 vCPU, 32088 MiB, up 148 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 276 s
+minute  memory MiB  CPU vCPU
+     1        5150      1.43
+     2        6499      1.86
+     3        9897      2.57
+     4        9882      1.57
+     5        9892      0.71
+     6        9907      0.27
+     7        9911      0.35
+     8        9912      0.29
+     9        9908      0.26
+    10        9907      0.26
+    11        9912      0.29
+    12        9908      0.34
+    13        9909      0.34
+    14        9907      0.31
+    15        9908      0.29
+    16        9908      0.27
+    17        9907      0.30
+    18        9904      0.36
+    19        9909      0.28
+NAMES            STATUS                    SIZE
+clab-sizing-n1   Up 19 minutes (healthy)   2.31GB (virtual 4.89GB)
+the node reports:
+  Nexus 9000v is a demo version of the Nexus Operating System
+  BIOS: version
+  NXOS: version 10.3(10) [Maintenance Release]
+  System version:
+RESULT {"kind": "cisco_n9kv", "image": "vrnetlab/cisco_n9kv:9300-lite-10.3.10.M", "nodes": 1, "env": [], "assigned": ["-m 10240 -smp 4"], "healthy_s": 276, "mem_boot_peak_mib": 9921, "mem_idle_mib": 9911, "qemu_rss_mib": [9817], "cpu_boot_peak_vcpu": 3.26, "cpu_boot_avg_vcpu": 1.75, "cpu_idle_vcpu": 0.3, "cpu_before_vcpu": 0.0, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 2306}
+=== --kind cisco_n9kv --image vrnetlab/cisco_n9kv:9300-lite-10.3.10.M --login admin:admin --version-command 'show version' --env QEMU_MEMORY=6144 --env QEMU_SMP=2
+# 2026-12-16T04:33:51Z /opt/measure.py --kind cisco_n9kv --image vrnetlab/cisco_n9kv:9300-lite-10.3.10.M --login admin:admin --version-command show version --env QEMU_MEMORY=6144 --env QEMU_SMP=2
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: cisco_n9kv
+      image: vrnetlab/cisco_n9kv:9300-lite-10.3.10.M
+      env:
+        QEMU_MEMORY: "6144"
+        QEMU_SMP: "2"
+  links:
+    - type: dummy
+      endpoint:
+        node: n1
+        interface: eth1
+host: 8 vCPU, 32088 MiB, up 147 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 366 s
+minute  memory MiB  CPU vCPU
+     1        4015      1.36
+     2        4937      1.41
+     3        6252      1.86
+     4        6266      1.23
+     5        6273      1.63
+     6        6261      1.09
+     7        6284      0.44
+     8        6282      0.35
+     9        6279      0.34
+    10        6271      0.40
+    11        6277      0.39
+    12        6283      0.33
+    13        6280      0.31
+    14        6297      0.33
+    15        6289      0.34
+    16        6283      0.38
+    17        6289      0.34
+    18        6281      0.34
+    19        6281      0.32
+    20        6282      0.32
+    21        6282      0.40
+NAMES            STATUS                    SIZE
+clab-sizing-n1   Up 21 minutes (healthy)   2.31GB (virtual 4.9GB)
+the node reports:
+  Nexus 9000v is a demo version of the Nexus Operating System
+  BIOS: version
+  NXOS: version 10.3(10) [Maintenance Release]
+  System version:
+RESULT {"kind": "cisco_n9kv", "image": "vrnetlab/cisco_n9kv:9300-lite-10.3.10.M", "nodes": 1, "env": ["QEMU_MEMORY=6144", "QEMU_SMP=2"], "assigned": ["-m 6144 -smp 2"], "healthy_s": 366, "mem_boot_peak_mib": 6300, "mem_idle_mib": 6283, "qemu_rss_mib": [6197], "cpu_boot_peak_vcpu": 2.06, "cpu_boot_avg_vcpu": 1.42, "cpu_idle_vcpu": 0.35, "cpu_before_vcpu": 0.0, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 2310}
+REPOSITORY            TAG                   IMAGE ID       CREATED       SIZE
+vrnetlab/cisco_n9kv   9300-lite-10.3.10.M   3bc7d2ca98f2   2 hours ago   2.59GB
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          1         0         2.587GB   2.587GB (100%)
+Containers      0         0         0B        0B
+Local Volumes   0         0         0B        0B
+Build Cache     0         0         0B        0B
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          98122  5830     92277   6% /
+ALLDONE
+Removed "/etc/systemd/system/multi-user.target.wants/sizing.service".

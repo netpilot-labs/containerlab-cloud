@@ -1,0 +1,215 @@
+=== --kind juniper_vjunosrouter --image vrnetlab/juniper_vjunos-router:26.2R1.7 --login admin:admin@123 --version-command 'show version'
+# 2026-12-16T03:26:00Z /opt/measure.py --kind juniper_vjunosrouter --image vrnetlab/juniper_vjunos-router:26.2R1.7 --login admin:admin@123 --version-command show version
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: juniper_vjunosrouter
+      image: vrnetlab/juniper_vjunos-router:26.2R1.7
+  links:
+    - type: dummy
+      endpoint:
+        node: n1
+        interface: eth1
+host: 8 vCPU, 32088 MiB, up 146 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 783 s
+minute  memory MiB  CPU vCPU
+     1        2539      1.70
+     2        2588      2.29
+     3        2619      2.37
+     4        2733      2.61
+     5        2858      2.65
+     6        3012      2.56
+     7        3137      2.58
+     8        3297      2.64
+     9        3449      2.71
+    10        3554      2.62
+    11        3555      2.11
+    12        3606      2.27
+    13        3642      2.29
+    14        3669      2.29
+    15        3771      2.49
+    16        5203      3.29
+    17        5204      3.44
+    18        5204      3.31
+    19        5220      3.41
+    20        5205      3.35
+    21        5206      3.32
+    22        5206      3.23
+    23        5207      3.30
+    24        5203      3.24
+    25        5208      3.25
+    26        5209      3.28
+    27        5210      3.33
+    28        5217      3.34
+NAMES            STATUS                    SIZE
+clab-sizing-n1   Up 28 minutes (healthy)   352MB (virtual 4.89GB)
+the node reports:
+  Junos: 26.2R1.7
+  JUNOS Routing 32-bit Compatible Version [20260619.173755_builder_junos_262_r1]
+RESULT {"kind": "juniper_vjunosrouter", "image": "vrnetlab/juniper_vjunos-router:26.2R1.7", "nodes": 1, "env": [], "assigned": ["-m 5120 -smp 4,sockets=1,cores=4,threads=1"], "healthy_s": 783, "mem_boot_peak_mib": 3642, "mem_idle_mib": 5214, "qemu_rss_mib": [5118], "cpu_boot_peak_vcpu": 2.81, "cpu_boot_avg_vcpu": 2.42, "cpu_idle_vcpu": 3.29, "cpu_before_vcpu": 0.0, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 320}
+=== --kind juniper_vjunosrouter --image vrnetlab/juniper_vjunos-router:26.2R1.7 --login admin:admin@123 --version-command 'show version' --nodes 2
+# 2026-12-16T03:57:29Z /opt/measure.py --kind juniper_vjunosrouter --image vrnetlab/juniper_vjunos-router:26.2R1.7 --login admin:admin@123 --version-command show version --nodes 2
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: juniper_vjunosrouter
+      image: vrnetlab/juniper_vjunos-router:26.2R1.7
+    n2:
+      kind: juniper_vjunosrouter
+      image: vrnetlab/juniper_vjunos-router:26.2R1.7
+  links:
+    - endpoints: ["n1:eth1", "n2:eth1"]
+host: 8 vCPU, 32088 MiB, up 145 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 1025 s
+RESULT not healthy after 60 min
+Loading Aggregate sonet driver
+Loading the IMA Group Media Layer; Attaching to media services layer
+Loading the IMA Link Media Layer; Attaching to media services layer
+Loading the SONET Media Layer; Attaching to media services layer
+Loading the Protobuf-C module
+Loading the JAM-Core module
+Loading the JAM-Core module - succeeded
+Loading the M&T Platform NETPFE module
+Loading Multilink Services PICs module.
+MTX Platform JAM-Core module - load success2026-12-16 04:12:28,162: launch     TRACE    OUTPUT:  Loading Aggregate sonet driver
+Loading the IMA Group Media Layer; Attaching to media services layer
+Loading the IMA Link Media Layer; Attaching to media services layer
+Loading the SONET Media Layer; Attaching to media services layer
+Loading the Protobuf-C module
+Loading the JAM-Core module
+Loading the JAM-Core module - succeeded
+Loading the M&T Platform NETPFE module
+Loading Multilink Services PICs module.
+MTX Platform JAM-Core module - load success
+
+MPC NG 2E/3E JAM Plugin: load succeeded
+2026-12-16 04:12:30,179: launch     TRACE    OUTPUT: 
+MPC NG 2E/3E JAM Plugin: load succeeded
+
+sysctl_net_ifstate_tracerec_max: IFSTATE tracerecord buffer size changed to 100000.2026-12-16 04:13:26,267: launch     TRACE    OUTPUT: sysctl_net_ifstate_tracerec_max: IFSTATE tracerecord buffer size changed to 100000.
+
+2026-12-16 04:13:28,271: launch     TRACE    OUTPUT: 
+
+lag enhanced disabled 0 
+2026-12-16 04:14:10,334: launch     TRACE    OUTPUT: lag enhanced disabled 0 
+
+
+FreeBSD/amd642026-12-16 04:15:03,412: launch     	INFO VM started
+2026-12-16 04:15:03,412: vrnetlab   	DEBUG writing to serial console: '
+'
+ (n1) (ttyu0)
+
+login: 2026-12-16 04:15:03,413: launch     	INFO Login prompt found
+2026-12-16 04:15:03,413: base_driver 	INFO closing connection to '127.0.0.1' on port '5000'
+2026-12-16 04:15:03,413: base_driver 	INFO connection to '127.0.0.1' on port '5000' closed successfully
+2026-12-16 04:15:03,413: launch     	INFO Startup complete in: 0:16:56.248547
+2026-12-16 04:58:06,919: vrnetlab   	INFO CLAB_LABEL_CLAB_NODE_LAB_DIR: /tmp/sizing-1mod89q_/clab-sizing/n2
+2026-12-16 04:58:06,919: vrnetlab   	INFO CLAB_LABEL_CLAB_NODE_LONGNAME: clab-sizing-n2
+2026-12-16 04:58:06,919: vrnetlab   	INFO CLAB_LABEL_CLAB_NODE_NAME: n2
+2026-12-16 04:58:06,919: vrnetlab   	INFO CLAB_LABEL_CLAB_NODE_TYPE: 
+2026-12-16 04:58:06,919: vrnetlab   	INFO CLAB_LABEL_CLAB_OWNER: root
+2026-12-16 04:58:06,919: vrnetlab   	INFO CLAB_LABEL_CLAB_TOPO_FILE: /tmp/sizing-1mod89q_/sizing.clab.yml
+2026-12-16 04:58:06,920: vrnetlab   	INFO CLAB_LABEL_CONTAINERLAB: sizing
+2026-12-16 04:58:06,920: vrnetlab   	INFO CONNECTION_MODE: tc
+2026-12-16 04:58:06,920: vrnetlab   	INFO DOCKER_NET_V4_ADDR: 172.20.20.0/24
+2026-12-16 04:58:06,920: vrnetlab   	INFO DOCKER_NET_V6_ADDR: 3fff:172:20:20::/64
+2026-12-16 04:58:06,920: vrnetlab   	INFO HOME: /root
+2026-12-16 04:58:06,920: vrnetlab   	INFO HOSTNAME: n2
+2026-12-16 04:58:06,920: vrnetlab   	INFO LC_CTYPE: C.UTF-8
+2026-12-16 04:58:06,920: vrnetlab   	INFO NO_PROXY: localhost,127.0.0.1,::1,*.local,172.20.20.0/24,3fff:172:20:20::/64,n1,n2
+2026-12-16 04:58:06,920: vrnetlab   	INFO PASSWORD: admin@123
+2026-12-16 04:58:06,920: vrnetlab   	INFO PATH: /.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-12-16 04:58:06,920: vrnetlab   	INFO TERM: xterm
+2026-12-16 04:58:06,920: vrnetlab   	INFO USERNAME: admin
+2026-12-16 04:58:06,920: vrnetlab   	INFO UV: /usr/bin/uv
+2026-12-16 04:58:06,920: vrnetlab   	INFO UV_RUN_RECURSION_DEPTH: 1
+2026-12-16 04:58:06,920: vrnetlab   	INFO VIRTUAL_ENV: /.venv
+2026-12-16 04:58:06,920: vrnetlab   	INFO no_proxy: localhost,127.0.0.1,::1,*.local,172.20.20.0/24,3fff:172:20:20::/64,n1,n2
+2026-12-16 04:58:06,920: vrnetlab   	INFO -----------------END ENVIRONMENT VARIABLES------------------
+2026-12-16 04:58:06,920: vrnetlab   	INFO Launching VJUNOSROUTER_vm arch x86_64 with 4,sockets=1,cores=4,threads=1 SMP/VCPU and 5120 M of RAM
+2026-12-16 04:58:06,920: vrnetlab   	INFO Transparent mgmt interface: Disabled
+2026-12-16 04:58:06,920: vrnetlab   	DEBUG number of provisioned data plane interfaces is 1
+2026-12-16 04:58:06,920: vrnetlab   	DEBUG waiting for provisioned interfaces to appear...
+2026-12-16 04:58:06,920: vrnetlab   	DEBUG highest allocated interface id determined to be: 1...
+2026-12-16 04:58:06,920: vrnetlab   	DEBUG interfaces provisioned, continuing...
+2026-12-16 04:58:06,923: vrnetlab   	DEBUG Found MAC address aa:c1:ab:15:ad:a6 for interface eth1
+2026-12-16 04:58:06,923: vrnetlab   	INFO Using container interface MAC aa:c1:ab:15:ad:a6 for VM NIC eth1
+2026-12-16 04:58:06,924: vrnetlab   	DEBUG qemu cmd: qemu-system-x86_64 -enable-kvm -display none -machine pc -chardev socket,id=monitor0,host=::,port=4000,server=on,wait=off -monitor chardev:monitor0 -chardev socket,id=serial0,host=::,port=5000,server=on,wait=off,telnet=on -serial chardev:serial0 -m 5120 -cpu host -smp 4,sockets=1,cores=4,threads=1 -drive if=virtio,file=/vJunos-router-26.2R1.7-overlay.qcow2 -overcommit mem-lock=off -device qemu-xhci,id=usb,bus=pci.0,addr=0x1.0x2 -drive file=/config.img,format=raw,if=none,id=config_disk -device usb-storage,drive=config_disk,id=usb-disk0,removable=off,write-cache=on -no-user-config -nodefaults -boot strict=on -uuid 2e5b8b03-4563-47ba-b809-79ffe55492cd -smbios "type=1,product=VM-VMX,family=lab" -device pci-bridge,chassis_nr=1,id=pci.1 -device pci-bridge,chassis_nr=2,id=pci.2 -device pci-bridge,chassis_nr=3,id=pci.3 -device pci-bridge,chassis_nr=4,id=pci.4 -device virtio-net-pci,netdev=p00,mac=0C:00:b3:9d:17:00 -netdev user,id=p00,net=10.0.0.0/24,host=10.0.0.2,dns=10.0.0.3,dhcpstart=10.0.0.15,hostfwd=tcp:0.0.0.0:22-10.0.0.15:22,hostfwd=udp:0.0.0.0:161-10.0.0.15:161,hostfwd=tcp:0.0.0.0:80-10.0.0.15:80,hostfwd=tcp:0.0.0.0:443-10.0.0.15:443,hostfwd=tcp:0.0.0.0:830-10.0.0.15:830,hostfwd=tcp:0.0.0.0:6030-10.0.0.15:6030,hostfwd=tcp:0.0.0.0:8080-10.0.0.15:8080,hostfwd=tcp:0.0.0.0:9339-10.0.0.15:9339,hostfwd=tcp:0.0.0.0:32767-10.0.0.15:32767,hostfwd=tcp:0.0.0.0:50051-10.0.0.15:50051,hostfwd=tcp:0.0.0.0:57400-10.0.0.15:57400,tftp=/tftpboot -device virtio-net-pci,netdev=p01,mac=aa:c1:ab:15:ad:a6,bus=pci.1,addr=0x2 -netdev tap,id=p01,ifname=tap1,script=/etc/tc-tap-ifup,downscript=no
+2026-12-16 04:58:08,927: base_driver 	INFO closing connection to '127.0.0.1' on port '4000'
+2026-12-16 04:58:08,927: base_driver 	INFO connection to '127.0.0.1' on port '4000' closed successfully
+2026-12-16 04:58:08,927: base_driver 	INFO opening connection to '127.0.0.1' on port '4000'
+2026-12-16 04:58:08,928: base_driver 	INFO connection to '127.0.0.1' on port '4000' opened successfully
+2026-12-16 04:58:08,928: base_driver 	INFO closing connection to '127.0.0.1' on port '5000'
+2026-12-16 04:58:08,928: base_driver 	INFO connection to '127.0.0.1' on port '5000' closed successfully
+2026-12-16 04:58:08,928: base_driver 	INFO opening connection to '127.0.0.1' on port '5000'
+2026-12-16 04:58:08,928: base_driver 	INFO connection to '127.0.0.1' on port '5000' opened successfully
+RUNFAILED
+=== --kind juniper_vjunosrouter --image vrnetlab/juniper_vjunos-router:26.2R1.7 --login admin:admin@123 --version-command 'show version'
+# 2026-12-16T05:00:58Z /opt/measure.py --kind juniper_vjunosrouter --image vrnetlab/juniper_vjunos-router:26.2R1.7 --login admin:admin@123 --version-command show version
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: juniper_vjunosrouter
+      image: vrnetlab/juniper_vjunos-router:26.2R1.7
+  links:
+    - type: dummy
+      endpoint:
+        node: n1
+        interface: eth1
+host: 8 vCPU, 32088 MiB, up 149 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 813 s
+minute  memory MiB  CPU vCPU
+     1        2521      1.65
+     2        2567      2.31
+     3        2620      2.33
+     4        2733      2.54
+     5        2871      2.70
+     6        3027      2.63
+     7        3142      2.64
+     8        3300      2.65
+     9        3467      2.76
+    10        3548      2.46
+    11        3555      2.09
+    12        3569      2.20
+    13        3649      2.29
+    14        3644      2.11
+    15        3663      2.24
+    16        3764      2.58
+    17        5195      3.18
+    18        5196      3.62
+    19        5195      3.32
+    20        5191      3.34
+    21        5199      3.28
+    22        5199      3.23
+    23        5189      3.34
+    24        5191      3.29
+    25        5193      3.34
+    26        5196      3.26
+    27        5186      3.24
+    28        5194      3.26
+NAMES            STATUS                    SIZE
+clab-sizing-n1   Up 28 minutes (healthy)   349MB (virtual 4.88GB)
+the node reports:
+  Junos: 26.2R1.7
+  JUNOS Routing 32-bit Compatible Version [20260619.173755_builder_junos_262_r1]
+RESULT {"kind": "juniper_vjunosrouter", "image": "vrnetlab/juniper_vjunos-router:26.2R1.7", "nodes": 1, "env": [], "assigned": ["-m 5120 -smp 4,sockets=1,cores=4,threads=1"], "healthy_s": 813, "mem_boot_peak_mib": 3652, "mem_idle_mib": 5195, "qemu_rss_mib": [5130], "cpu_boot_peak_vcpu": 2.83, "cpu_boot_avg_vcpu": 2.39, "cpu_idle_vcpu": 3.27, "cpu_before_vcpu": 0.03, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 316}
+REPOSITORY                       TAG        IMAGE ID       CREATED       SIZE
+vrnetlab/juniper_vjunos-router   26.2R1.7   dd32a1c16f46   2 hours ago   4.53GB
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          1         0         4.533GB   4.533GB (100%)
+Containers      0         0         0B        0B
+Local Volumes   0         0         0B        0B
+Build Cache     0         0         0B        0B
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          98122  7680     90427   8% /
+ALLDONE
+Removed "/etc/systemd/system/multi-user.target.wants/sizing.service".

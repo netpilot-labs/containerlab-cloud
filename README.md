@@ -94,6 +94,10 @@ Compute Engine accepted the nested virtualization setting on every series below,
 
 [What containerlab does on a host without KVM](runs/2026-12-16-gcp-e2-no-kvm.txt): a kind that requires it stops at deploy. MikroTik CHR deploys and runs in software emulation.
 
+## How much CPU and memory a VM-based kind needs
+
+[sizing](sizing/README.md) has measured CPU, memory, boot time and disk for eight VM-based kinds, and the script that reads them.
+
 ## How it is tested
 
 [`test/e2e.sh`](test/e2e.sh) runs up, up again (which must change nothing), then down, and saves the output in [runs](runs). The Terraform run on `n2-standard-4` signed in with `gcloud auth application-default login`, as described above. The OpenTofu, C4 and Pulumi runs used a short-lived token from `gcloud` instead. In all of them SSH connected directly to the VM's public address.

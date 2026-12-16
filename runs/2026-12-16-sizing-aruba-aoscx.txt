@@ -1,0 +1,136 @@
+=== --kind aruba_aoscx --image vrnetlab/aruba_arubaos-cx:10.17.1010 --login admin:admin --version-command 'show version'
+# 2026-12-16T03:25:46Z /opt/measure.py --kind aruba_aoscx --image vrnetlab/aruba_arubaos-cx:10.17.1010 --login admin:admin --version-command show version
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: aruba_aoscx
+      image: vrnetlab/aruba_arubaos-cx:10.17.1010
+  links:
+    - type: dummy
+      endpoint:
+        node: n1
+        interface: eth1
+host: 8 vCPU, 32088 MiB, up 147 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 65 s
+minute  memory MiB  CPU vCPU
+     1        2017      1.70
+     2        2007      0.41
+     3        2013      0.41
+     4        2013      0.40
+     5        2014      1.21
+     6        2012      1.62
+     7        2011      0.50
+     8        2010      0.39
+     9        2031      0.39
+    10        2026      0.40
+    11        2028      0.35
+    12        2030      0.35
+    13        2034      0.33
+    14        2025      0.40
+    15        2033      0.34
+    16        2044      0.38
+NAMES            STATUS                    SIZE
+clab-sizing-n1   Up 16 minutes (healthy)   50.4MB (virtual 1.13GB)
+the node reports:
+  Version      : Virtual.10.17.1010
+  Service OS Version :
+  BIOS Version       :
+RESULT {"kind": "aruba_aoscx", "image": "vrnetlab/aruba_arubaos-cx:10.17.1010", "nodes": 1, "env": [], "assigned": ["-m 8192 -smp 4"], "healthy_s": 65, "mem_boot_peak_mib": 2018, "mem_idle_mib": 2042, "qemu_rss_mib": [2001], "cpu_boot_peak_vcpu": 2.77, "cpu_boot_avg_vcpu": 1.6, "cpu_idle_vcpu": 0.36, "cpu_before_vcpu": 0.0, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 51}
+=== --kind aruba_aoscx --image vrnetlab/aruba_arubaos-cx:10.17.1010 --login admin:admin --version-command 'show version' --nodes 2
+# 2026-12-16T03:45:15Z /opt/measure.py --kind aruba_aoscx --image vrnetlab/aruba_arubaos-cx:10.17.1010 --login admin:admin --version-command show version --nodes 2
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: aruba_aoscx
+      image: vrnetlab/aruba_arubaos-cx:10.17.1010
+    n2:
+      kind: aruba_aoscx
+      image: vrnetlab/aruba_arubaos-cx:10.17.1010
+  links:
+    - endpoints: ["n1:eth1", "n2:eth1"]
+host: 8 vCPU, 32088 MiB, up 148 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 66 s
+clab-sizing-n2 healthy after 66 s
+minute  memory MiB  CPU vCPU
+     1        3995      4.53
+     2        4022      1.06
+     3        4018      0.97
+     4        4031      1.42
+     5        4038      3.51
+     6        4033      3.44
+     7        4031      1.39
+     8        4033      1.08
+     9        4034      1.05
+    10        4035      0.94
+    11        4021      0.97
+    12        4036      0.93
+    13        4026      0.94
+    14        4030      0.89
+    15        4030      0.95
+    16        4029      0.98
+NAMES            STATUS                    SIZE
+clab-sizing-n1   Up 16 minutes (healthy)   51.8MB (virtual 1.13GB)
+clab-sizing-n2   Up 16 minutes (healthy)   52.1MB (virtual 1.13GB)
+the node reports:
+  Version      : Virtual.10.17.1010
+  Service OS Version :
+  BIOS Version       :
+RESULT {"kind": "aruba_aoscx", "image": "vrnetlab/aruba_arubaos-cx:10.17.1010", "nodes": 2, "env": [], "assigned": ["-m 8192 -smp 4"], "healthy_s": 66, "mem_boot_peak_mib": 4006, "mem_idle_mib": 4031, "qemu_rss_mib": [1994, 1983], "cpu_boot_peak_vcpu": 6.68, "cpu_boot_avg_vcpu": 4.26, "cpu_idle_vcpu": 0.94, "cpu_before_vcpu": 0.0, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 105}
+=== --kind aruba_aoscx --image vrnetlab/aruba_arubaos-cx:10.17.1010 --login admin:admin --version-command 'show version'
+# 2026-12-16T04:04:42Z /opt/measure.py --kind aruba_aoscx --image vrnetlab/aruba_arubaos-cx:10.17.1010 --login admin:admin --version-command show version
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: aruba_aoscx
+      image: vrnetlab/aruba_arubaos-cx:10.17.1010
+  links:
+    - type: dummy
+      endpoint:
+        node: n1
+        interface: eth1
+host: 8 vCPU, 32088 MiB, up 145 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 65 s
+minute  memory MiB  CPU vCPU
+     1        1972      1.77
+     2        1999      0.42
+     3        1993      0.41
+     4        1994      0.38
+     5        1992      0.39
+     6        1989      0.47
+     7        1990      0.52
+     8        1993      0.91
+     9        1999      2.75
+    10        1997      0.90
+    11        2000      0.39
+    12        2000      0.35
+    13        1996      0.38
+    14        2006      0.39
+    15        2008      0.41
+    16        2004      0.38
+NAMES            STATUS                    SIZE
+clab-sizing-n1   Up 16 minutes (healthy)   50.4MB (virtual 1.13GB)
+the node reports:
+  Version      : Virtual.10.17.1010
+  Service OS Version :
+  BIOS Version       :
+RESULT {"kind": "aruba_aoscx", "image": "vrnetlab/aruba_arubaos-cx:10.17.1010", "nodes": 1, "env": [], "assigned": ["-m 8192 -smp 4"], "healthy_s": 65, "mem_boot_peak_mib": 1985, "mem_idle_mib": 2006, "qemu_rss_mib": [1964], "cpu_boot_peak_vcpu": 2.86, "cpu_boot_avg_vcpu": 1.67, "cpu_idle_vcpu": 0.39, "cpu_before_vcpu": 0.0, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 51}
+REPOSITORY                  TAG          IMAGE ID       CREATED             SIZE
+vrnetlab/aruba_arubaos-cx   10.17.1010   443f982d4506   About an hour ago   1.08GB
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          1         0         1.079GB   1.079GB (100%)
+Containers      0         0         0B        0B
+Local Volumes   0         0         0B        0B
+Build Cache     0         0         0B        0B
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          98122  4386     93720   5% /
+ALLDONE
+Removed "/etc/systemd/system/multi-user.target.wants/sizing.service".

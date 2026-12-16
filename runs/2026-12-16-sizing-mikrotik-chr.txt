@@ -1,0 +1,130 @@
+=== --kind mikrotik_chr --image mikrotik/chr:7.24.5 --login admin:admin --version-command '/system resource print'
+# 2026-12-16T03:24:41Z /opt/measure.py --kind mikrotik_chr --image mikrotik/chr:7.24.5 --login admin:admin --version-command /system resource print
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: mikrotik_chr
+      image: mikrotik/chr:7.24.5
+  links:
+    - type: dummy
+      endpoint:
+        node: n1
+        interface: eth1
+host: 8 vCPU, 32088 MiB, up 142 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 50 s
+minute  memory MiB  CPU vCPU
+     1         169      0.23
+     2         171      0.02
+     3         172      0.02
+     4         170      0.02
+     5         175      0.02
+     6         173      0.02
+     7         180      0.02
+     8         167      0.02
+     9         165      0.02
+    10         167      0.03
+    11         165      0.02
+    12         172      0.02
+    13         178      0.02
+    14         179      0.02
+    15         180      0.02
+NAMES            STATUS                    SIZE
+clab-sizing-n1   Up 15 minutes (healthy)   134MB (virtual 364MB)
+the node reports:
+  version: 7.24.5 (stable)
+  minimum-version: 7.1
+RESULT {"kind": "mikrotik_chr", "image": "mikrotik/chr:7.24.5", "nodes": 1, "env": [], "assigned": ["-m 264 -smp cpus=1"], "healthy_s": 50, "mem_boot_peak_mib": 177, "mem_idle_mib": 179, "qemu_rss_mib": [160], "cpu_boot_peak_vcpu": 0.4, "cpu_boot_avg_vcpu": 0.27, "cpu_idle_vcpu": 0.02, "cpu_before_vcpu": 0.03, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 135}
+=== --kind mikrotik_chr --image mikrotik/chr:7.24.5 --login admin:admin --version-command '/system resource print' --nodes 2
+# 2026-12-16T03:43:54Z /opt/measure.py --kind mikrotik_chr --image mikrotik/chr:7.24.5 --login admin:admin --version-command /system resource print --nodes 2
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: mikrotik_chr
+      image: mikrotik/chr:7.24.5
+    n2:
+      kind: mikrotik_chr
+      image: mikrotik/chr:7.24.5
+  links:
+    - endpoints: ["n1:eth1", "n2:eth1"]
+host: 8 vCPU, 32088 MiB, up 147 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 55 s
+clab-sizing-n2 healthy after 55 s
+minute  memory MiB  CPU vCPU
+     1         337      0.51
+     2         340      0.04
+     3         341      0.04
+     4         336      0.04
+     5         334      0.04
+     6         337      0.05
+     7         340      0.04
+     8         337      0.04
+     9         343      0.04
+    10         342      0.04
+    11         342      0.04
+    12         340      0.04
+    13         347      0.04
+    14         352      0.05
+    15         345      0.04
+NAMES            STATUS                    SIZE
+clab-sizing-n1   Up 15 minutes (healthy)   134MB (virtual 364MB)
+clab-sizing-n2   Up 15 minutes (healthy)   134MB (virtual 364MB)
+the node reports:
+  version: 7.24.5 (stable)
+  minimum-version: 7.1
+RESULT {"kind": "mikrotik_chr", "image": "mikrotik/chr:7.24.5", "nodes": 2, "env": [], "assigned": ["-m 264 -smp cpus=1"], "healthy_s": 55, "mem_boot_peak_mib": 362, "mem_idle_mib": 342, "qemu_rss_mib": [160, 161], "cpu_boot_peak_vcpu": 0.89, "cpu_boot_avg_vcpu": 0.55, "cpu_idle_vcpu": 0.04, "cpu_before_vcpu": 0.0, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 269}
+=== --kind mikrotik_chr --image mikrotik/chr:7.24.5 --login admin:admin --version-command '/system resource print'
+# 2026-12-16T04:03:12Z /opt/measure.py --kind mikrotik_chr --image mikrotik/chr:7.24.5 --login admin:admin --version-command /system resource print
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: mikrotik_chr
+      image: mikrotik/chr:7.24.5
+  links:
+    - type: dummy
+      endpoint:
+        node: n1
+        interface: eth1
+host: 8 vCPU, 32088 MiB, up 147 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 50 s
+minute  memory MiB  CPU vCPU
+     1         176      0.25
+     2         178      0.02
+     3         181      0.03
+     4         185      0.03
+     5         185      0.02
+     6         184      0.02
+     7         185      0.03
+     8         188      0.02
+     9         204      0.03
+    10         182      0.02
+    11         191      0.02
+    12         187      0.03
+    13         190      0.02
+    14         186      0.02
+    15         192      0.03
+NAMES            STATUS                    SIZE
+clab-sizing-n1   Up 15 minutes (healthy)   134MB (virtual 364MB)
+the node reports:
+  version: 7.24.5 (stable)
+  minimum-version: 7.1
+RESULT {"kind": "mikrotik_chr", "image": "mikrotik/chr:7.24.5", "nodes": 1, "env": [], "assigned": ["-m 264 -smp cpus=1"], "healthy_s": 50, "mem_boot_peak_mib": 181, "mem_idle_mib": 192, "qemu_rss_mib": [160], "cpu_boot_peak_vcpu": 0.44, "cpu_boot_avg_vcpu": 0.29, "cpu_idle_vcpu": 0.02, "cpu_before_vcpu": 0.0, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 135}
+REPOSITORY     TAG       IMAGE ID       CREATED        SIZE
+mikrotik/chr   7.24.5    623587219835   2 months ago   229MB
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          1         0         229.4MB   229.4MB (100%)
+Containers      0         0         0B        0B
+Local Volumes   0         0         0B        0B
+Build Cache     0         0         0B        0B
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          98122  3548     94559   4% /
+ALLDONE
+Removed "/etc/systemd/system/multi-user.target.wants/sizing.service".

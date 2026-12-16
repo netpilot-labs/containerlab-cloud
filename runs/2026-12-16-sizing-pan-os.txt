@@ -1,0 +1,151 @@
+=== --kind paloalto_panos --image vrnetlab/paloalto_pa-vm:11.2.8 --login admin:Admin@123 --version-command 'show system info'
+# 2026-12-16T03:26:02Z /opt/measure.py --kind paloalto_panos --image vrnetlab/paloalto_pa-vm:11.2.8 --login admin:Admin@123 --version-command show system info
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: paloalto_panos
+      image: vrnetlab/paloalto_pa-vm:11.2.8
+  links:
+    - type: dummy
+      endpoint:
+        node: n1
+        interface: eth1
+host: 8 vCPU, 32088 MiB, up 146 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 482 s
+minute  memory MiB  CPU vCPU
+     1        2073      1.33
+     2        3068      1.26
+     3        6218      1.55
+     4        6239      2.18
+     5        6246      2.25
+     6        6245      2.12
+     7        6246      2.11
+     8        6255      2.13
+     9        6267      1.47
+    10        6265      1.48
+    11        6267      1.42
+    12        6272      1.52
+    13        6277      1.41
+    14        6272      1.44
+    15        6282      1.43
+    16        6291      1.41
+    17        6280      1.46
+    18        6276      1.49
+    19        6283      1.53
+    20        6285      1.41
+    21        6279      1.50
+    22        6283      1.47
+    23        6282      1.55
+NAMES            STATUS                    SIZE
+clab-sizing-n1   Up 23 minutes (healthy)   1.25GB (virtual 8.49GB)
+the node reports:
+  nothing (exit 0) 
+RESULT {"kind": "paloalto_panos", "image": "vrnetlab/paloalto_pa-vm:11.2.8", "nodes": 1, "env": [], "assigned": ["-m 6144 -smp 2"], "healthy_s": 482, "mem_boot_peak_mib": 6273, "mem_idle_mib": 6283, "qemu_rss_mib": [6186], "cpu_boot_peak_vcpu": 2.43, "cpu_boot_avg_vcpu": 1.87, "cpu_idle_vcpu": 1.49, "cpu_before_vcpu": 0.0, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 1254}
+=== --kind paloalto_panos --image vrnetlab/paloalto_pa-vm:11.2.8 --login admin:Admin@123 --version-command 'show system info' --nodes 2
+# 2026-12-16T03:52:41Z /opt/measure.py --kind paloalto_panos --image vrnetlab/paloalto_pa-vm:11.2.8 --login admin:Admin@123 --version-command show system info --nodes 2
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: paloalto_panos
+      image: vrnetlab/paloalto_pa-vm:11.2.8
+    n2:
+      kind: paloalto_panos
+      image: vrnetlab/paloalto_pa-vm:11.2.8
+  links:
+    - endpoints: ["n1:eth1", "n2:eth1"]
+host: 8 vCPU, 32088 MiB, up 148 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 515 s
+clab-sizing-n2 healthy after 515 s
+minute  memory MiB  CPU vCPU
+     1        4110      2.79
+     2        6131      2.71
+     3       12465      2.94
+     4       12459      4.38
+     5       12471      4.47
+     6       12470      4.53
+     7       12486      4.35
+     8       12478      4.56
+     9       12484      3.36
+    10       12487      3.01
+    11       12486      3.13
+    12       12492      3.07
+    13       12500      3.03
+    14       12492      3.29
+    15       12491      2.98
+    16       12487      3.07
+    17       12487      3.03
+    18       12493      3.01
+    19       12485      3.01
+    20       12478      3.07
+    21       12479      3.11
+    22       12477      3.07
+    23       12475      3.04
+NAMES            STATUS                    SIZE
+clab-sizing-n2   Up 23 minutes (healthy)   1.23GB (virtual 8.47GB)
+clab-sizing-n1   Up 23 minutes (healthy)   1.2GB (virtual 8.44GB)
+the node reports:
+  nothing (exit 0) 
+RESULT {"kind": "paloalto_panos", "image": "vrnetlab/paloalto_pa-vm:11.2.8", "nodes": 2, "env": [], "assigned": ["-m 6144 -smp 2"], "healthy_s": 515, "mem_boot_peak_mib": 12491, "mem_idle_mib": 12473, "qemu_rss_mib": [6182, 6178], "cpu_boot_peak_vcpu": 4.73, "cpu_boot_avg_vcpu": 3.82, "cpu_idle_vcpu": 3.06, "cpu_before_vcpu": 0.0, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 2430}
+=== --kind paloalto_panos --image vrnetlab/paloalto_pa-vm:11.2.8 --login admin:Admin@123 --version-command 'show system info'
+# 2026-12-16T04:19:51Z /opt/measure.py --kind paloalto_panos --image vrnetlab/paloalto_pa-vm:11.2.8 --login admin:Admin@123 --version-command show system info
+name: sizing
+topology:
+  nodes:
+    n1:
+      kind: paloalto_panos
+      image: vrnetlab/paloalto_pa-vm:11.2.8
+  links:
+    - type: dummy
+      endpoint:
+        node: n1
+        interface: eth1
+host: 8 vCPU, 32088 MiB, up 144 s, Intel(R) Xeon(R) CPU @ 2.80GHz
+versions: kernel 7.0.0-1021-gcp, containerlab 0.83.0, docker 27.5.1 overlay2
+KSM (host page merging): 0
+clab-sizing-n1 healthy after 482 s
+minute  memory MiB  CPU vCPU
+     1        2061      1.31
+     2        3066      1.25
+     3        6217      1.51
+     4        6241      2.17
+     5        6241      2.20
+     6        6253      2.18
+     7        6256      2.06
+     8        6249      2.20
+     9        6262      1.42
+    10        6264      1.52
+    11        6273      1.39
+    12        6274      1.47
+    13        6292      1.47
+    14        6274      1.48
+    15        6274      1.41
+    16        6279      1.41
+    17        6272      1.39
+    18        6278      1.38
+    19        6278      1.50
+    20        6277      1.47
+    21        6272      1.47
+    22        6272      1.42
+    23        6268      1.42
+NAMES            STATUS                    SIZE
+clab-sizing-n1   Up 23 minutes (healthy)   1.23GB (virtual 8.47GB)
+the node reports:
+  nothing (exit 0) 
+RESULT {"kind": "paloalto_panos", "image": "vrnetlab/paloalto_pa-vm:11.2.8", "nodes": 1, "env": [], "assigned": ["-m 6144 -smp 2"], "healthy_s": 482, "mem_boot_peak_mib": 6276, "mem_idle_mib": 6270, "qemu_rss_mib": [6188], "cpu_boot_peak_vcpu": 2.36, "cpu_boot_avg_vcpu": 1.86, "cpu_idle_vcpu": 1.46, "cpu_before_vcpu": 0.0, "cpu_steal_vcpu": 0.0, "disk_growth_mb": 1232}
+REPOSITORY                TAG       IMAGE ID       CREATED             SIZE
+vrnetlab/paloalto_pa-vm   11.2.8    867306a5346f   About an hour ago   7.24GB
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          1         0         7.241GB   7.241GB (100%)
+Containers      0         0         0B        0B
+Local Volumes   0         0         0B        0B
+Build Cache     0         0         0B        0B
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          98122 10269     87838  11% /
+ALLDONE
+Removed "/etc/systemd/system/multi-user.target.wants/sizing.service".
