@@ -36,7 +36,7 @@ Two nodes of the same kind, linked to each other, on the same size of host. One 
 | Palo Alto PAN-OS | 6.1 | 12.2 | 1.5 | 3.1 | 482 | 515 |
 | Nexus 9000v (lite image) | 9.8 | 19.3 | 0.3 | 0.6 | 276 | 303 |
 
-Two vJunos nodes did not become healthy within 60 minutes on this 8 vCPU host. The launcher starts the VM again when its console stays silent for about 300 checks, and the output ends in such a restart. We have not yet measured the pair on a larger host.
+Two vJunos nodes did not become healthy within 60 minutes on this 8 vCPU host, with the router or with the switch. The output shows each launcher starting its VM again 60 minutes after the first start. We do not know the cause yet: do not read it as proof that the host is too small. A run of the pair on 16 vCPU is not in these results.
 
 ## How each figure is read
 
