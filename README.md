@@ -1,6 +1,6 @@
 # Deploy containerlab on Google Cloud with Terraform or Pulumi, and Ansible
 
-One command creates a cloud VM that can run [containerlab](https://containerlab.dev) labs, including the kinds that need KVM (VM-based kinds, such as those built with [vrnetlab](https://containerlab.dev/manual/vrnetlab/)). One command deletes it again.
+One command creates a cloud VM that can run [containerlab](https://containerlab.dev) labs, including the kinds that need KVM (VM-based kinds, such as those built with [vrnetlab](https://containerlab.dev/manual/vms/)). One command deletes it again.
 
 Terraform or Pulumi creates the VM with nested virtualization on. Ansible checks `/dev/kvm`, installs Docker and containerlab, deploys a small lab with one VM-based router and verifies it.
 
